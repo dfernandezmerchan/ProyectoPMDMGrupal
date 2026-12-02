@@ -1,3 +1,32 @@
 <resources>
     <string name="app_name">ProyectoPMDMGrupal</string>
+
+    <!-- Home -->
+    <string name="home_logo">Logo de la aplicación</string>
+    <string name="home_titulo">Bienvenido</string>
+    <string name="home_subtitulo">¿Qué quieres hacer hoy?</string>
+    <string name="home_btn_1">Pantalla 1</string>
+    <string name="home_btn_2">Pantalla 2</string>
+    <string name="home_btn_3">Pantalla 3</string>
+    <string name="home_proximamente">Próximamente</string>
+
+    <!-- Menú -->
+    <string name="menu_acerca_de">Acerca de</string>
+    <string name="dialog_acerca_de_msg">Proyecto PMDM · 2º DAM · Curso 2026-2027</string>
+    <string name="dialog_aceptar">Aceptar</string>
+
+    <string name="saludo">Hola buenas</string>
+    <string name="persona">Foto de perfil</string>
+    <string name="buscar">Buscar eventos</string>
+    <string name="proximos">Proximos eventos</string>
+    <string name="finalizados">Finalizados</string>
+
+    <string name="mas_opciones">Más opciones</string>
+    <string name="favorito">Favorito</string>
+    <string name="imagen">Imagen del evento</string>
+
+    <string name="inicio">Inicio</string>
+    <string name="calendario">Calendario</string>
+    <string name="mis_eventos">Mis eventos</string>
+    <string name="alertas">Alertas</string>
 </resources>
