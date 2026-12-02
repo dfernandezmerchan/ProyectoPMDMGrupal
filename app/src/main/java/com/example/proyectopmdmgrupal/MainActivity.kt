@@ -1,20 +1,28 @@
 package com.example.proyectopmdmgrupal
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.example.proyectopmdmgrupal.adapter.EventoAdapter
+import com.example.proyectopmdmgrupal.model.Evento
 
 class MainActivity : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+
+        // Lista de eventos
+        val eventos = listOf(
+            Evento("🔬 Feria de Ciencias", "30 SEP · 9:00 - 13:00"),
+            Evento("⚽ Torneo de Fútbol Sala", "5 OCT · 16:00 - 19:00"),
+            Evento("🎵 Concierto de Navidad", "18 DIC · 18:00 - 20:00")
+        )
+
+        // Mostrar la lista en pantalla
+        val rvEventos = findViewById<RecyclerView>(R.id.rvEventos)
+        rvEventos.layoutManager = LinearLayoutManager(this)
+        rvEventos.adapter = EventoAdapter(eventos)
     }
 }
