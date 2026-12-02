@@ -1,151 +1,113 @@
-package com.example.proyectopmdmgrupal.data;
+package com.example.proyectopmdmgrupal.data
 
-import android.content.Context;
+import android.content.Context
+import com.example.proyectopmdmgrupal.model.Evento
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
 
-import com.example.proyectopmdmgrupal.model.Evento;
+//Nos permite acceder a los recursos y archivos de nuestra aplicación
+// incluido el JSON donde guardaremos los eventos.
+class JsonManager(private val context: Context) {
 
-import org.json.JSONArray;
-import org.json.JSONObject;
+    fun crearArchivoInicial() {
 
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.util.ArrayList;
+        //File localiza el archivo en el almacenamiento interno
+        val archivo = java.io.File(context.filesDir, "eventos.json")
 
-public class JsonManager {
-
-    private Context context;
-
-    public JsonManager(Context context) {
-        this.context = context;
-    }
-
-
-    //comprueba si existe el archivo eventos.json en el almacenamiento interno.
-    //Si no existe, copia el archivo inicial desde assets.
-    //De esta forma podemos guardar y modificar los eventos sin perderlos al cerrar la aplicación.
-    public void crearArchivoInicial() {
-
-        File archivo = new File(context.getFilesDir(), "eventos.json");
-
+        //comprueba si existe el archivo
         if (!archivo.exists()) {
+            //abre el json inicial
+            context.assets.open("eventos.json").use { entrada ->
 
-            try {
-                InputStream entrada = context.getAssets().open("eventos.json");
-                OutputStream salida = new FileOutputStream(archivo);
+                java.io.FileOutputStream(archivo).use { salida ->
+                    //copia su contenido al almacenamiento interno
+                    entrada.copyTo(salida)
 
-                byte[] buffer = new byte[1024];
-                int longitud;
-
-                while ((longitud = entrada.read(buffer)) > 0) {
-                    salida.write(buffer, 0, longitud);
                 }
-
-                entrada.close();
-                salida.close();
-
-            } catch (Exception e) {
-                e.printStackTrace();
             }
         }
     }
 
+    //crea una lista de objetos tipo evento que son rellenados con contenido del json
+    fun leerEventos(): MutableList<Evento> {
 
-//     Lee los eventos guardados en el archivo JSON.
-//     Convierte cada objeto JSON en un objeto Evento
-//     y devuelve una lista con todos los eventos.
+        //creamos una lista a la que le vamos a meter objetos tipo eventos
+        val listaEventos = mutableListOf<Evento>()
 
-    public ArrayList<Evento> leerEventos() {
+        //busca el archivo json de los eventos en la carpeta interna de nuestra app
+        //que es context.filesDir
+        val archivo = File(context.filesDir, "eventos.json")
 
-        ArrayList<Evento> eventos = new ArrayList<>();
+        //leemos el contenido del archivo
+        val contenido = archivo.readText()
 
-        try {
-            File archivo = new File(context.getFilesDir(), "eventos.json");
+        //el contenido es simplemente texto
+        //con JSONArray lo interpretamos como una lista de elementos json
+        val jsonArray = JSONArray(contenido)
 
-            FileReader lector = new FileReader(archivo);
+        //recorremos los elementos
+        //jsonArray.length() nos dice cuantos elementos hay
+        for (i in 0 until jsonArray.length()) {
 
-            StringBuilder contenido = new StringBuilder();
+            //por cada vuelta del for obtenemos un onjeto json
+            val objeto = jsonArray.getJSONObject(i)
 
-            int caracter;
-
-            while ((caracter = lector.read()) != -1) {
-                contenido.append((char) caracter);
-            }
-
-            lector.close();
-
-            JSONArray array = new JSONArray(contenido.toString());
-
-            for (int i = 0; i < array.length(); i++) {
-
-                JSONObject objeto = array.getJSONObject(i);
-
-                Evento evento = new Evento(
-                        objeto.getInt("id"),
-                        objeto.getString("titulo"),
-                        objeto.getString("descripcion"),
-                        objeto.getString("fechaInicio"),
-                        objeto.getString("fechaFin"),
-                        objeto.getString("horaInicio"),
-                        objeto.getString("horaFin"),
-                        objeto.getString("nombreLugar"),
-                        objeto.getString("direccion"),
-                        objeto.getString("ciudad"),
-                        objeto.getString("categoria")
-                );
-
-                eventos.add(evento);
-            }
-
-        } catch (Exception e) {
-            e.printStackTrace();
+            //convertimos el json en nuestro objeto evento
+            val evento = Evento(
+                objeto.getInt("id"),
+                objeto.getString("titulo"),
+                objeto.getString("descripcion"),
+                objeto.getString("fechaInicio"),
+                objeto.getString("fechaFin"),
+                objeto.getString("horaInicio"),
+                objeto.getString("horaFin"),
+                objeto.getString("nombreLugar"),
+                objeto.getString("direccion"),
+                objeto.getString("ciudad"),
+                objeto.getString("categoria")
+            )
+            //añadimos el evento a nuestra lista de eventos
+            listaEventos.add(evento)
         }
-
-        return eventos;
+        //la devolvemos
+        return listaEventos
     }
 
-    //Guarda una lista de eventos en el archivo JSON.
-    //Convierte cada evento en un objeto JSON y lo almacena.
+    //recibe por parametros una lista de eventos
+    fun guardarEventos(eventos: List<Evento>) {
 
-    public void guardarEventos(ArrayList<Evento> eventos) {
+        //crea un jsonarray vacio
+        val jsonArray = JSONArray()
 
-        try {
-            JSONArray array = new JSONArray();
+        //recorremos la lista de eventos
+        for (evento in eventos) {
 
-            for (Evento evento : eventos) {
+            //por cada evento crea un objeto
+            val objeto = JSONObject()
 
-                JSONObject objeto = new JSONObject();
+            //introduce los datos del objeto con el put
+            objeto.put("id", evento.id)
+            objeto.put("titulo", evento.titulo)
+            objeto.put("descripcion", evento.descripcion)
+            objeto.put("fechaInicio", evento.fechaInicio)
+            objeto.put("fechaFin", evento.fechaFin)
+            objeto.put("horaInicio", evento.horaInicio)
+            objeto.put("horaFin", evento.horaFin)
+            objeto.put("nombreLugar", evento.nombreLugar)
+            objeto.put("direccion", evento.direccion)
+            objeto.put("ciudad", evento.ciudad)
+            objeto.put("categoria", evento.categoria)
 
-                objeto.put("id", evento.getId());
-                objeto.put("titulo", evento.getTitulo());
-                objeto.put("descripcion", evento.getDescripcion());
-                objeto.put("fechaInicio", evento.getFechaInicio());
-                objeto.put("fechaFin", evento.getFechaFin());
-                objeto.put("horaInicio", evento.getHoraInicio());
-                objeto.put("horaFin", evento.getHoraFin());
-                objeto.put("nombreLugar", evento.getNombreLugar());
-                objeto.put("direccion", evento.getDireccion());
-                objeto.put("ciudad", evento.getCiudad());
-                objeto.put("categoria", evento.getCategoria());
-
-                array.put(objeto);
-            }
-
-            File archivo = new File(context.getFilesDir(), "eventos.json");
-
-            FileWriter escritor = new FileWriter(archivo);
-
-            escritor.write(array.toString(4));
-
-            escritor.close();
-
-        } catch (Exception e) {
-            e.printStackTrace();
+            //añade cada objeto al array
+            jsonArray.put(objeto)
         }
+
+        //escribe el resultado en el json
+        val archivo = java.io.File(context.filesDir, "eventos.json")
+        archivo.writeText(jsonArray.toString())
     }
+
 
 
 }

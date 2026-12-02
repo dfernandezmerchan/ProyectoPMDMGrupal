@@ -1,103 +1,61 @@
-package com.example.proyectopmdmgrupal.data;
+package com.example.proyectopmdmgrupal.data
 
-import android.content.Context;
+import android.content.Context
+import com.example.proyectopmdmgrupal.model.Evento
 
+class EventoRepository(context: Context) {
 
-import com.example.proyectopmdmgrupal.model.Evento;
+    private val jsonManager = JsonManager(context)
 
-import java.util.ArrayList;
+    private val eventos = jsonManager.leerEventos()
 
-public class EventoRepository {
+//    Cuando creamos un objeto EventoRepository:
+//    1. Se crea el JsonManager.
+//    2. Se ejecuta leerEventos().
+//    3. Se leen los eventos del archivo JSON.
+//    4. Se guardan en la lista eventos
 
-    private JsonManager jsonManager;
-    private ArrayList<Evento> eventos;
-
-    //constructor
-    public EventoRepository(Context context) {
-
-        jsonManager = new JsonManager(context);
-
-        jsonManager.crearArchivoInicial();
-
-        eventos = jsonManager.leerEventos();
+    fun listarEventos(): List<Evento> {
+        return eventos
     }
 
-    //crear un evento
-    //recibe un objeto evento
-    public void crearEvento(Evento evento) {
+    fun buscarEventoPorId(id: Int): Evento? {
 
-        int nuevoId = 1;
+        return eventos.find { it.id == id }
 
-        // Buscamos el ID más alto de los eventos existentes
-        for (Evento e : eventos) {
-
-            if (e.getId() >= nuevoId) {
-                nuevoId = e.getId() + 1;
-            }
-        }
-
-        // Asignamos el nuevo ID
-        evento.setId(nuevoId);
-
-        // Añadimos el evento y guardamos los cambios
-        eventos.add(evento);
-
-        jsonManager.guardarEventos(eventos);
     }
 
-    //devuelve la lista de eventos que hemos cargado desde el json
-    public ArrayList<Evento> listarEventos() {
+    fun crearEvento(evento: Evento) {
 
-        return eventos;
+        eventos.add(evento)
+
+        jsonManager.guardarEventos(eventos)
     }
 
-    //busca eventos por id
-    public Evento buscarEventoPorId(int id) {
+    fun actualizarEvento(eventoNuevo: Evento) {
 
-        for (Evento evento : eventos) {
+        val posicion = eventos.indexOfFirst { it.id == eventoNuevo.id }
 
-            if (evento.getId() == id) {
-                return evento;
-            }
-        }
+        if (posicion != -1) {
 
-        return null;
-    }
-    public void actualizarEvento(Evento eventoActualizado) {
+            eventos[posicion] = eventoNuevo
 
-//    Busca en la lista un evento con el mismo ID.
-        for (int i = 0; i < eventos.size(); i++) {
-
-            if (eventos.get(i).getId() == eventoActualizado.getId()) {
-                //Sustituye el evento antiguo por el actualizado.
-                eventos.set(i, eventoActualizado);
-
-                //    Guarda los cambios en el JSON.
-                jsonManager.guardarEventos(eventos);
-                //    Recibe el evento con los datos modificados.
-                return;
-            }
-            //    Si no encuentra el evento no modifica nada.
+            jsonManager.guardarEventos(eventos)
         }
     }
 
+    fun eliminarEvento(id: Int) {
 
-//    Elimina un evento de la lista y guarda los cambios en el JSON.
-    //Recibe el ID del evento que queremos eliminar.
-    public void eliminarEvento(int id) {
+        val evento = buscarEventoPorId(id)
 
-        for (int i = 0; i < eventos.size(); i++) {
-            //Busca ese evento en la lista
-            if (eventos.get(i).getId() == id) {
-                //Lo elimina si lo encuentra.
-                eventos.remove(i);
-                //Guarda la lista actualizada en el JSON.
-                jsonManager.guardarEventos(eventos);
+        if (evento != null) {
 
-                return;
-            }
+            eventos.remove(evento)
+
+            jsonManager.guardarEventos(eventos)
         }
     }
+
 
 
 }
