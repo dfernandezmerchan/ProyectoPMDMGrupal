@@ -1,0 +1,11 @@
+package com.example.proyectopmdmgrupal
+
+data class Evento_tarjeta(
+    val titulo: String,
+    val fecha: String,
+    val hora: String,
+    val emoji: String,
+    val interesados: Int,
+    val asistentes: Int,
+    val destacado: Boolean = false
+)

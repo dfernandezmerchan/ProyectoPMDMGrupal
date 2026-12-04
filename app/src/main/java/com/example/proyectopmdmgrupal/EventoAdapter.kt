@@ -1,32 +1,45 @@
-package com.example.proyectopmdmgrupal.adapter
+package com.example.proyectopmdmgrupal
 
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
-import com.example.proyectopmdmgrupal.R
-import com.example.proyectopmdmgrupal.model.Evento
 
-class EventoAdapter(private val eventos: List<Evento>) : //recibe la lista de los eventos
+class EventoAdapter(private val eventos: List<Evento_tarjeta>) :
     RecyclerView.Adapter<EventoAdapter.EventoViewHolder>() {
 
-    //Busca en la tarjeta los huecos del título y de la fecha. Los busca una sola vez y los guarda.
     class EventoViewHolder(vista: View) : RecyclerView.ViewHolder(vista) {
-        val tvTitulo: TextView = vista.findViewById(R.id.tvTitulo) //tanto como la variable titulo y fecha si quieres añadir algo mas
-        val tvFecha: TextView = vista.findViewById(R.id.tvFecha)
+        val tvDestacado: TextView = vista.findViewById(R.id.tvDestacado)
+        val tvTitulo: TextView = vista.findViewById(R.id.tvTitulo)
+        val tvFechaHora: TextView = vista.findViewById(R.id.tvFechaHora)
+        val tvEmoji: TextView = vista.findViewById(R.id.tvEmoji)
+        val tvInteresados: TextView = vista.findViewById(R.id.tvInteresados)
+        val tvAsistentes: TextView = vista.findViewById(R.id.tvAsistentes)
+        val btnVerMas: Button = vista.findViewById(R.id.btnVerMas)
     }
 
-    //aqui se crea una tarjeta en blanco
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): EventoViewHolder {
         val vista = LayoutInflater.from(parent.context).inflate(R.layout.item_evento, parent, false)
         return EventoViewHolder(vista)
     }
 
-    //escribe los datos en la tarjeta
     override fun onBindViewHolder(holder: EventoViewHolder, position: Int) {
-        holder.tvTitulo.text = eventos[position].titulo
-        holder.tvFecha.text = eventos[position].fecha
+        val evento = eventos[position]
+
+        holder.tvTitulo.text = evento.titulo
+        holder.tvFechaHora.text = "📅 ${evento.fecha}     ⏰ ${evento.hora}"
+        holder.tvEmoji.text = evento.emoji
+        holder.tvInteresados.text = "❤️ ${evento.interesados} interesados"
+        holder.tvAsistentes.text = "👥 ${evento.asistentes} asistirán"
+
+        holder.tvDestacado.visibility = if (evento.destacado) View.VISIBLE else View.GONE
+
+        holder.btnVerMas.setOnClickListener {
+            Toast.makeText(it.context, evento.titulo, Toast.LENGTH_SHORT).show()
+        }
     }
 
     override fun getItemCount(): Int = eventos.size

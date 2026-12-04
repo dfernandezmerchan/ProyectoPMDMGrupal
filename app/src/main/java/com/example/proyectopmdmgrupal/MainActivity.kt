@@ -4,8 +4,6 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.proyectopmdmgrupal.adapter.EventoAdapter
-import com.example.proyectopmdmgrupal.model.Evento
 
 class MainActivity : AppCompatActivity() {
 
@@ -14,15 +12,15 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         // Lista de eventos
-        val eventos = listOf(
-            Evento("🔬 Feria de Ciencias", "30 SEP · 9:00 - 13:00"),
-            Evento("⚽ Torneo de Fútbol Sala", "5 OCT · 16:00 - 19:00"),
-            Evento("🎵 Concierto de Navidad", "18 DIC · 18:00 - 20:00")
+        val eventoTarjetas = listOf(
+            Evento_tarjeta("Feria de Ciencias 2026", "30 SEP", "9:00 - 13:00", "🔬", 150, 82, destacado = true),
+            Evento_tarjeta("Torneo de Fútbol Sala", "5 OCT", "16:00 - 19:00", "⚽", 64, 40),
+            Evento_tarjeta("Concierto de Navidad", "18 DIC", "18:00 - 20:00", "🎵", 210, 120, destacado = true)
         )
 
         // Mostrar la lista en pantalla
         val rvEventos = findViewById<RecyclerView>(R.id.rvEventos)
         rvEventos.layoutManager = LinearLayoutManager(this)
-        rvEventos.adapter = EventoAdapter(eventos)
+        rvEventos.adapter = EventoAdapter(eventoTarjetas)
     }
 }
