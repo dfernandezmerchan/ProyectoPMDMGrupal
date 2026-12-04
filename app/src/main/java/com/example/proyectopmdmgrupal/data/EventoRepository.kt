@@ -29,6 +29,12 @@ class EventoRepository(context: Context) {
     fun crearEvento(evento: Evento) {
         //si el evento se valida con las condiciones, entra dentro del if
         if (validaciones.validarEvento(evento)) {
+
+            if (!validaciones.validarEventoDuplicado(evento, eventos)) {
+                Log.d("VALIDACION", "Ya existe un evento con ese título, fecha y hora")
+                return
+            }
+
             //esto es para que las id no se repitan
             val nuevoId = if (eventos.isEmpty()) {
                 //si no hay ningun evento le pone de id 1 automaticamente al creado
@@ -49,11 +55,18 @@ class EventoRepository(context: Context) {
             //si no se valida el json enviado salta este error en el log
             Log.d("VALIDACION", "El evento contiene datos incorrectos")
         }
+
+
     }
 
     fun actualizarEvento(eventoNuevo: Evento) {
 
         if (validaciones.validarEvento(eventoNuevo)) {
+
+            if (!validaciones.validarEventoDuplicado(eventoNuevo, eventos)) {
+                Log.d("VALIDACION", "Ya existe otro evento con ese título, fecha y hora")
+                return
+            }
 
             val posicion = eventos.indexOfFirst { it.id == eventoNuevo.id }
 

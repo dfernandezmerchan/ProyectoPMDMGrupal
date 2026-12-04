@@ -146,6 +146,23 @@ class EventoValidaciones {
         return true
     }
 
+    // Comprueba que no exista otro evento igual
+    fun validarEventoDuplicado(evento: Evento, eventos: List<Evento>): Boolean {
+
+        for (eventoExistente in eventos) {
+
+            if (eventoExistente.id != evento.id &&
+                eventoExistente.titulo.equals(evento.titulo, ignoreCase = true) &&
+                eventoExistente.fechaInicio == evento.fechaInicio &&
+                eventoExistente.horaInicio == evento.horaInicio) {
+
+                return false
+            }
+        }
+
+        return true
+    }
+
     //valida un evento con todos los metodos anteriores
     fun validarEvento(evento: Evento): Boolean {
 
@@ -180,6 +197,8 @@ class EventoValidaciones {
         if (!validarFechaPasada(evento)) {
             return false
         }
+
+
 
         return true
     }
