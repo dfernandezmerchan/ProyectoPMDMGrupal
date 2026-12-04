@@ -1,5 +1,6 @@
 package com.example.proyectopmdmgrupal
 
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -37,8 +38,13 @@ class EventoAdapter(private val eventos: List<Evento_tarjeta>) :
 
         holder.tvDestacado.visibility = if (evento.destacado) View.VISIBLE else View.GONE
 
-        holder.btnVerMas.setOnClickListener {
-            Toast.makeText(it.context, evento.titulo, Toast.LENGTH_SHORT).show()
+        holder.itemView.setOnClickListener {
+            val intent = Intent(it.context, DetalleEventoActivity::class.java)
+            intent.putExtra("titulo", evento.titulo)
+            intent.putExtra("emoji", evento.emoji)
+            intent.putExtra("interesados", evento.interesados)
+            intent.putExtra("asistentes", evento.asistentes)
+            it.context.startActivity(intent)
         }
     }
 

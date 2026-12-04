@@ -7,5 +7,9 @@ data class Evento_tarjeta(
     val emoji: String,
     val interesados: Int,
     val asistentes: Int,
-    val destacado: Boolean = false
+    val destacado: Boolean = false,
+    val lugar: String = "Salon de Actos",
+    val categoria: String = "General",
+    val descripcion: String = "Sin descripción.",
+    val requisitos: String = "No hay requisitos."
 )
