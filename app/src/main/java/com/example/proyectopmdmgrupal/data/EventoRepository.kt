@@ -27,6 +27,17 @@ class EventoRepository(context: Context) {
 
     fun crearEvento(evento: Evento) {
 
+        //esto es para que las id no se repitan
+        val nuevoid = if (eventos.isEmpty()) {
+            //si no hay ningun evento le pone de id 1 automaticamente al creado
+            1
+        } else {
+            //pilla la mas grande y le suma uno al crear un evento
+            eventos.maxOf { it.id } + 1
+        }
+
+        evento.id = nuevoid
+
         eventos.add(evento)
 
         jsonManager.guardarEventos(eventos)
