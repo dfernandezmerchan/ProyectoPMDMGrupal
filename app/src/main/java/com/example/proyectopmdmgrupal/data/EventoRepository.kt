@@ -1,12 +1,13 @@
 package com.example.proyectopmdmgrupal.data
 
 import android.content.Context
+import android.util.Log
 import com.example.proyectopmdmgrupal.model.Evento
 
 class EventoRepository(context: Context) {
 
     private val jsonManager = JsonManager(context)
-
+    private val validaciones = EventoValidaciones()
     private val eventos = jsonManager.leerEventos()
 
 //    Cuando creamos un objeto EventoRepository:
@@ -26,32 +27,47 @@ class EventoRepository(context: Context) {
     }
 
     fun crearEvento(evento: Evento) {
+        //si el evento se valida con las condiciones, entra dentro del if
+        if (validaciones.validarEvento(evento)) {
+            //esto es para que las id no se repitan
+            val nuevoId = if (eventos.isEmpty()) {
+                //si no hay ningun evento le pone de id 1 automaticamente al creado
+                1
+            } else {
+                //pilla la mas grande y le suma uno al crear un evento
+                eventos.maxOf { it.id } + 1
+            }
 
-        //esto es para que las id no se repitan
-        val nuevoid = if (eventos.isEmpty()) {
-            //si no hay ningun evento le pone de id 1 automaticamente al creado
-            1
+            evento.id = nuevoId
+
+            eventos.add(evento)
+
+            jsonManager.guardarEventos(eventos)
+
         } else {
-            //pilla la mas grande y le suma uno al crear un evento
-            eventos.maxOf { it.id } + 1
+            //si no se valida el json enviado salta este error en el log
+            Log.d("VALIDACION", "El evento contiene datos incorrectos")
         }
-
-        evento.id = nuevoid
-
-        eventos.add(evento)
-
-        jsonManager.guardarEventos(eventos)
     }
 
     fun actualizarEvento(eventoNuevo: Evento) {
 
-        val posicion = eventos.indexOfFirst { it.id == eventoNuevo.id }
+        if (validaciones.validarEvento(eventoNuevo)) {
 
-        if (posicion != -1) {
+            val posicion = eventos.indexOfFirst { it.id == eventoNuevo.id }
 
-            eventos[posicion] = eventoNuevo
+            if (posicion != -1) {
 
-            jsonManager.guardarEventos(eventos)
+                eventos[posicion] = eventoNuevo
+
+                jsonManager.guardarEventos(eventos)
+
+            } else {
+                Log.d("VALIDACION", "No se ha encontrado el evento")
+            }
+
+        } else {
+            Log.d("VALIDACION", "El evento contiene datos incorrectos")
         }
     }
 
