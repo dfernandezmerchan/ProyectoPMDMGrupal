@@ -26,30 +26,6 @@ class MainActivity : AppCompatActivity() {
 
         jsonManager.crearArchivoInicial()
 
-        val eventos = jsonManager.leerEventos()
-
-        val evento = Evento(
-            1,
-            "Concierto",
-            "Concierto de prueba",
-            "2026-12-10",
-            "2026-12-10",
-            "18:00",
-            "20:00",
-            "Auditorio",
-            "Calle Mayor",
-            "Sevilla",
-            "Música"
-        )
-
-        val repository = EventoRepository(this)
-
-        repository.crearEvento(evento)
-
-        val eventosGuardados = repository.listarEventos()
-
-        Log.d("EVENTOS", "Eventos guardados: $eventosGuardados")
-
     }
 
 
