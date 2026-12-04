@@ -68,6 +68,84 @@ class EventoValidaciones {
         return true
     }
 
+    // Comprueba que la hora tenga un formato correcto
+    fun validarFormatoHora(hora: String): Boolean {
+
+        val partes = hora.split(":")
+
+        if (partes.size != 2) {
+            return false
+        }
+
+        val horas = partes[0].toIntOrNull()
+        val minutos = partes[1].toIntOrNull()
+
+        if (horas == null || minutos == null) {
+            return false
+        }
+
+        if (horas < 0 || horas > 23) {
+            return false
+        }
+
+        if (minutos < 0 || minutos > 59) {
+            return false
+        }
+
+        return true
+    }
+
+    // Comprueba que la fecha tenga un formato correcto
+    fun validarFormatoFecha(fecha: String): Boolean {
+
+        val partes = fecha.split("-")
+
+        if (partes.size != 3) {
+            return false
+        }
+
+        val anio = partes[0].toIntOrNull()
+        val mes = partes[1].toIntOrNull()
+        val dia = partes[2].toIntOrNull()
+
+        if (anio == null || mes == null || dia == null) {
+            return false
+        }
+
+        if (mes < 1 || mes > 12) {
+            return false
+        }
+
+        if (dia < 1 || dia > 31) {
+            return false
+        }
+
+        // Comprueba que el día exista realmente en ese mes
+        val fechaCorrecta = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT)
+        fechaCorrecta.isLenient = false
+
+        return try {
+            fechaCorrecta.parse(fecha) != null
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    // Comprueba que el evento no empiece en una fecha pasada
+    fun validarFechaPasada(evento: Evento): Boolean {
+
+        val fechaActual = java.text.SimpleDateFormat(
+            "yyyy-MM-dd",
+            java.util.Locale.ROOT
+        ).format(java.util.Date())
+
+        if (evento.fechaInicio < fechaActual) {
+            return false
+        }
+
+        return true
+    }
+
     //valida un evento con todos los metodos anteriores
     fun validarEvento(evento: Evento): Boolean {
 
@@ -80,6 +158,26 @@ class EventoValidaciones {
         }
 
         if (!validarHoras(evento)) {
+            return false
+        }
+
+        if (!validarFormatoHora(evento.horaInicio)) {
+            return false
+        }
+
+        if (!validarFormatoHora(evento.horaFin)) {
+            return false
+        }
+
+        if (!validarFormatoFecha(evento.fechaInicio)) {
+            return false
+        }
+
+        if (!validarFormatoFecha(evento.fechaFin)) {
+            return false
+        }
+
+        if (!validarFechaPasada(evento)) {
             return false
         }
 

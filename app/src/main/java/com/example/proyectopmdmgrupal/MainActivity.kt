@@ -26,6 +26,38 @@ class MainActivity : AppCompatActivity() {
 
         jsonManager.crearArchivoInicial()
 
+        val repository = EventoRepository(this)
+
+        val eventoPrueba = Evento(
+            id = 0,
+            titulo = "hola",
+            descripcion = "Evento de prueba",
+            fechaInicio = "2026-02-28",
+            fechaFin = "2026-03-01",
+            horaInicio = "10:00",
+            horaFin = "12:00",
+            nombreLugar = "Centro",
+            direccion = "Calle Mayor",
+            ciudad = "Sevilla",
+            categoria = "Cultura"
+        )
+        val lista = repository.listarEventos()
+        Log.d("LISTA_EVENTOS", "Número de eventos: ${lista.size}")
+        for (evento in lista) {
+
+            Log.d("LISTA_EVENTOS", "-------------------------")
+            Log.d("LISTA_EVENTOS", "ID: ${evento.id}")
+            Log.d("LISTA_EVENTOS", "Título: ${evento.titulo}")
+            Log.d("LISTA_EVENTOS", "Descripción: ${evento.descripcion}")
+            Log.d("LISTA_EVENTOS", "Fecha: ${evento.fechaInicio}")
+            Log.d("LISTA_EVENTOS", "Hora: ${evento.horaInicio}")
+            Log.d("LISTA_EVENTOS", "Lugar: ${evento.nombreLugar}")
+            Log.d("LISTA_EVENTOS", "Ciudad: ${evento.ciudad}")
+            Log.d("LISTA_EVENTOS", "Categoría: ${evento.categoria}")
+        }
+
+        //repository.crearEvento(eventoPrueba)
+
     }
 
 
