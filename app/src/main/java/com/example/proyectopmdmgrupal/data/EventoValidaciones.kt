@@ -1,7 +1,6 @@
 package com.example.proyectopmdmgrupal.data
 
 import com.example.proyectopmdmgrupal.model.Evento
-import java.time.LocalDate
 
 class EventoValidaciones {
 
@@ -50,10 +49,7 @@ class EventoValidaciones {
     //valida que las fechas sigan el formato
     fun validarFechas(evento: Evento): Boolean {
 
-        val fechaInicio = LocalDate.parse(evento.fechaInicio)
-        val fechaFin = LocalDate.parse(evento.fechaFin)
-
-        if (fechaFin.isBefore(fechaInicio)) {
+        if (evento.fechaFin < evento.fechaInicio) {
             return false
         }
 

@@ -43,6 +43,7 @@ class EventoRepository(context: Context) {
             eventos.add(evento)
 
             jsonManager.guardarEventos(eventos)
+            Log.d("CREACION", "Se ha creado el evento correctamente")
 
         } else {
             //si no se valida el json enviado salta este error en el log
