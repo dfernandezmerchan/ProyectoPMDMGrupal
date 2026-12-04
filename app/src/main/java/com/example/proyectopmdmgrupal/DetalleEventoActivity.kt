@@ -18,8 +18,10 @@ class DetalleEventoActivity : AppCompatActivity() {
 
         val interesados = intent.getIntExtra("interesados", 0)
         val asistentes = intent.getIntExtra("asistentes", 0)
-        findViewById<TextView>(R.id.tvContadores).text =
-            "👥 $asistentes asistiré   ❤️ $interesados me interesa"
+        findViewById<TextView>(R.id.tvContadores).text = "👥 $asistentes asistiré   ❤️ $interesados me interesa"
+        findViewById<TextView>(R.id.tvFecha).text = "📅 Fecha: " + intent.getStringExtra("fecha")
+        findViewById<TextView>(R.id.tvHora).text = "⏰ Horario: " + intent.getStringExtra("hora")
+        findViewById<TextView>(R.id.tvLugar).text = "📍 Lugar: " + intent.getStringExtra("lugar")
 
         findViewById<TextView>(R.id.btnVolver).setOnClickListener {
             finish()
