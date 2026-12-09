@@ -17,31 +17,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- CABECERA -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="64dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:padding="16dp"
-            android:background="@color/azul_principal">
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="HOLA USER"
-                android:textColor="@color/blanco"
-                android:textSize="20sp"
-                android:textStyle="bold"/>
-
-            <ImageView
-                android:layout_width="42dp"
-                android:layout_height="42dp"
-                android:src="@android:drawable/ic_menu_myplaces"
-                app:tint="@color/blanco"/>
-
-        </LinearLayout>
 
         <!-- CONTENEDOR CALENDARIO -->
         <LinearLayout
@@ -53,144 +28,53 @@
             android:background="@color/blanco"
             android:elevation="4dp">
 
-            <!-- CABECERA DEL CALENDARIO -->
+
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="45dp"
+                android:layout_height="48dp"
                 android:orientation="horizontal"
                 android:gravity="center_vertical">
 
                 <TextView
-                    android:layout_width="35dp"
-                    android:layout_height="wrap_content"
+                    android:id="@+id/mesAnterior"
+                    android:layout_width="48dp"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
                     android:text="‹"
-                    android:textSize="28sp"
-                    android:gravity="center"/>
+                    android:textSize="32sp"
+                    android:textColor="@android:color/black" />
 
                 <TextView
+                    android:id="@+id/textoMes"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:text="Sep"
-                    android:textSize="16sp"
                     android:gravity="center"
-                    android:textStyle="bold"/>
+                    android:text="Diciembre 2026"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/black" />
 
                 <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="2025"
-                    android:textSize="16sp"
+                    android:id="@+id/mesSiguiente"
+                    android:layout_width="48dp"
+                    android:layout_height="match_parent"
                     android:gravity="center"
-                    android:textStyle="bold"/>
-
-                <TextView
-                    android:layout_width="35dp"
-                    android:layout_height="wrap_content"
                     android:text="›"
-                    android:textSize="28sp"
-                    android:gravity="center"/>
+                    android:textSize="32sp"
+                    android:textColor="@android:color/black" />
 
             </LinearLayout>
 
-            <!-- DIAS DE LA SEMANA -->
-            <LinearLayout
+            <com.kizitonwose.calendar.view.CalendarView
+                android:id="@+id/calendarView"
                 android:layout_width="match_parent"
-                android:layout_height="35dp"
-                android:orientation="horizontal">
+                android:layout_height="wrap_content"
+                app:cv_dayViewResource="@layout/calendar_day_layout" />
 
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="L" android:gravity="center" android:textStyle="bold"/>
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="M" android:gravity="center" android:textStyle="bold"/>
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="X" android:gravity="center" android:textStyle="bold"/>
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="J" android:gravity="center" android:textStyle="bold"/>
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="V" android:gravity="center" android:textStyle="bold"/>
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="S" android:gravity="center" android:textStyle="bold"/>
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="D" android:gravity="center" android:textStyle="bold"/>
-
-            </LinearLayout>
-
-            <!-- PRIMERA SEMANA -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:orientation="horizontal">
-
-                <TextView android:id="@+id/dia1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="1" android:gravity="center"/>
-                <TextView android:id="@+id/dia2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="2" android:gravity="center"/>
-                <TextView android:id="@+id/dia3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="3" android:gravity="center"/>
-                <TextView android:id="@+id/dia4" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="4" android:gravity="center"/>
-                <TextView android:id="@+id/dia5" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="5" android:gravity="center"/>
-                <TextView android:id="@+id/dia6" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="6" android:gravity="center"/>
-                <TextView android:id="@+id/dia7" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="7" android:gravity="center"/>
-
-            </LinearLayout>
-
-            <!-- SEGUNDA SEMANA -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:orientation="horizontal">
-
-                <TextView android:id="@+id/dia8" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="8" android:gravity="center"/>
-                <TextView android:id="@+id/dia9" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="9" android:gravity="center"/>
-                <TextView android:id="@+id/dia10" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="10" android:gravity="center"/>
-                <TextView android:id="@+id/dia11" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="11" android:gravity="center"/>
-                <TextView android:id="@+id/dia12" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="12" android:gravity="center"/>
-                <TextView android:id="@+id/dia13" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="13" android:gravity="center"/>
-                <TextView android:id="@+id/dia14" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="14" android:gravity="center"/>
-
-            </LinearLayout>
-
-            <!-- TERCERA SEMANA -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:orientation="horizontal">
-
-                <TextView android:id="@+id/dia15" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="15" android:gravity="center"/>
-                <TextView android:id="@+id/dia16" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="16" android:gravity="center"/>
-                <TextView android:id="@+id/dia17" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="17" android:gravity="center"/>
-                <TextView android:id="@+id/dia18" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="18" android:gravity="center"/>
-                <TextView android:id="@+id/dia19" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="19" android:gravity="center"/>
-                <TextView android:id="@+id/dia20" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="20" android:gravity="center"/>
-                <TextView android:id="@+id/dia21" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="21" android:gravity="center"/>
-
-            </LinearLayout>
-
-            <!-- CUARTA SEMANA -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:orientation="horizontal">
-
-                <TextView android:id="@+id/dia22" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="22" android:gravity="center"/>
-                <TextView android:id="@+id/dia23" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="23" android:gravity="center"/>
-                <TextView android:id="@+id/dia24" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="24" android:gravity="center"/>
-                <TextView android:id="@+id/dia25" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="25" android:gravity="center"/>
-                <TextView android:id="@+id/dia26" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="26" android:gravity="center"/>
-                <TextView android:id="@+id/dia27" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="27" android:gravity="center"/>
-                <TextView android:id="@+id/dia28" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="28" android:gravity="center"/>
-
-            </LinearLayout>
-
-            <!-- QUINTA SEMANA -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:orientation="horizontal">
-
-                <TextView android:id="@+id/dia29" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="29" android:gravity="center"/>
-                <TextView android:id="@+id/dia30" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="30" android:gravity="center"/>
-                <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
-                <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
-                <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
-                <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
-                <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
-
-            </LinearLayout>
 
         </LinearLayout>
+
 
 
 

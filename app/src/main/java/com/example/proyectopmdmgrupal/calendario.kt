@@ -1,24 +1,35 @@
+
 package com.example.proyectopmdmgrupal
+
 import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.view.View
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.kizitonwose.calendar.core.CalendarDay
+import com.kizitonwose.calendar.core.DayPosition
+import com.kizitonwose.calendar.core.daysOfWeek
+import com.kizitonwose.calendar.view.CalendarView
+import com.kizitonwose.calendar.view.MonthDayBinder
+import com.kizitonwose.calendar.view.ViewContainer
+import java.time.LocalDate
+import java.time.YearMonth
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 class calendario : AppCompatActivity() {
+
+    private var fechaSeleccionada: LocalDate? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         enableEdgeToEdge()
         setContentView(R.layout.activity_calendario)
-        val tarjeta = findViewById<androidx.cardview.widget.CardView>(R.id.tarjetaEvento)
-        val tituloEvento = findViewById<TextView>(R.id.tituloEvento)
-        val descripcionEvento = findViewById<TextView>(R.id.descripcionEvento)
-
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -26,75 +37,129 @@ class calendario : AppCompatActivity() {
             insets
         }
 
-        // Lista de los días del calendario
-        val dias = listOf(
-            R.id.dia1, R.id.dia2, R.id.dia3, R.id.dia4, R.id.dia5,
-            R.id.dia6, R.id.dia7, R.id.dia8, R.id.dia9, R.id.dia10,
-            R.id.dia11, R.id.dia12, R.id.dia13, R.id.dia14, R.id.dia15,
-            R.id.dia16, R.id.dia17, R.id.dia18, R.id.dia19, R.id.dia20,
-            R.id.dia21, R.id.dia22, R.id.dia23, R.id.dia24, R.id.dia25,
-            R.id.dia26, R.id.dia27, R.id.dia28, R.id.dia29, R.id.dia30
+        val calendarView = findViewById<CalendarView>(R.id.calendarView)
+        val tarjetaEvento = findViewById<androidx.cardview.widget.CardView>(R.id.tarjetaEvento)
+        val textoMes = findViewById<TextView>(R.id.textoMes)
+        val mesAnterior = findViewById<TextView>(R.id.mesAnterior)
+        val mesSiguiente = findViewById<TextView>(R.id.mesSiguiente)
+
+        val mesActual = YearMonth.now()
+        val diasSemana = daysOfWeek()
+
+        val formatoMes = DateTimeFormatter.ofPattern(
+            "MMMM yyyy",
+            Locale("es", "ES")
         )
 
-        // Recorremos todos los días
-
-
-        for (id in dias) {
-
-            val dia = findViewById<TextView>(id)
-
-
-            dia.setOnClickListener {
-
-                // Quitamos la selección anterior
-                for (otroId in dias) {
-                    val otroDia = findViewById<TextView>(otroId)
-                    otroDia.background = null
-                    otroDia.setTextColor(Color.BLACK)
-                }
-
-                // Seleccionamos el día pulsado
-                dia.setBackgroundResource(R.drawable.dia_seleccionado)
-                dia.setTextColor(Color.WHITE)
-
-                // Comprobamos si tiene algún evento
-                when (id) {
-
-                    R.id.dia5 -> {
-                        tarjeta.visibility = android.view.View.VISIBLE
-                        tituloEvento.text = "Reunión de grupo"
-                        descripcionEvento.text = "Reunión para organizar las actividades."
-                    }
-
-                    R.id.dia10 -> {
-                        tarjeta.visibility = android.view.View.VISIBLE
-                        tituloEvento.text = "Entrega del proyecto"
-                        descripcionEvento.text = "Fecha límite para entregar el proyecto."
-                    }
-
-                    R.id.dia15 -> {
-                        tarjeta.visibility = android.view.View.VISIBLE
-                        tituloEvento.text = "Examen"
-                        descripcionEvento.text = "Examen de programación."
-                    }
-
-                    else -> {
-                        tarjeta.visibility = android.view.View.GONE
-                    }
-                }
-
-                val evento = when (id) {
-                    R.id.dia5 -> "Reunión de grupo"
-                    R.id.dia10 -> "Entrega del proyecto"
-                    R.id.dia15 -> "Examen"
-                    else -> "No hay eventos para este día"
-                }
-
-            }
-
-
+        fun actualizarNombreMes(mes: YearMonth) {
+            textoMes.text = mes.format(formatoMes)
+                .replaceFirstChar { it.uppercase() }
         }
 
+        calendarView.dayBinder = object : MonthDayBinder<DiaViewContainer> {
 
+            override fun create(view: View) = DiaViewContainer(view) { dia ->
+                if (dia.position == DayPosition.MonthDate) {
+
+                    val fechaAnterior = fechaSeleccionada
+                    fechaSeleccionada = dia.date
+
+                    calendarView.notifyDateChanged(dia.date)
+
+                    if (fechaAnterior != null) {
+                        calendarView.notifyDateChanged(fechaAnterior)
+                    }
+
+                    // Mostrar la tarjeta del evento
+                    if (dia.date.dayOfMonth == 5 ||
+                        dia.date.dayOfMonth == 10 ||
+                        dia.date.dayOfMonth == 15) {
+
+                        tarjetaEvento.visibility = View.VISIBLE
+
+                    } else {
+                        tarjetaEvento.visibility = View.GONE
+                    }
+
+                    if (fechaAnterior != null) {
+                        calendarView.notifyDateChanged(fechaAnterior)
+                    }
+                }
+            }
+
+            override fun bind(container: DiaViewContainer, data: CalendarDay) {
+                container.dia = data
+                container.texto.text = data.date.dayOfMonth.toString()
+
+                if (data.position == DayPosition.MonthDate) {
+                    container.texto.visibility = View.VISIBLE
+
+                    if (data.date == fechaSeleccionada) {
+                        container.texto.setTextColor(Color.WHITE)
+
+                        val fondo = GradientDrawable()
+                        fondo.shape = GradientDrawable.OVAL
+                        fondo.setColor(Color.BLUE)
+                        container.texto.background = fondo
+
+                    } else {
+                        container.texto.setTextColor(Color.BLACK)
+                        container.texto.background = null
+                    }
+
+                } else {
+                    container.texto.visibility = View.INVISIBLE
+                }
+            }
+        }
+
+        calendarView.setup(
+            mesActual.minusMonths(12),
+            mesActual.plusMonths(12),
+            diasSemana.first()
+        )
+
+        calendarView.scrollToMonth(mesActual)
+
+        actualizarNombreMes(mesActual)
+
+        // Actualizar el nombre cuando deslizamos el calendario
+        calendarView.monthScrollListener = { mes ->
+            actualizarNombreMes(mes.yearMonth)
+        }
+
+        // Flecha del mes anterior
+        mesAnterior.setOnClickListener {
+            calendarView.findFirstVisibleMonth()?.let { mes ->
+                calendarView.smoothScrollToMonth(
+                    mes.yearMonth.minusMonths(1)
+                )
+            }
+        }
+
+        // Flecha del mes siguiente
+        mesSiguiente.setOnClickListener {
+            calendarView.findFirstVisibleMonth()?.let { mes ->
+                calendarView.smoothScrollToMonth(
+                    mes.yearMonth.plusMonths(1)
+                )
+            }
+        }
+    }
+}
+
+class DiaViewContainer(
+    view: View,
+    private val alPulsar: (CalendarDay) -> Unit
+) : ViewContainer(view) {
+
+    val texto = view.findViewById<TextView>(R.id.calendarDayText)
+
+    lateinit var dia: CalendarDay
+
+    init {
+        view.setOnClickListener {
+            alPulsar(dia)
+        }
     }
 }
