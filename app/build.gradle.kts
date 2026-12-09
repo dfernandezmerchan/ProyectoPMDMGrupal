@@ -45,6 +45,6 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
 
+    //esto sirve para poder utilizar algunas funciones modernas de Java
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
-
 }
