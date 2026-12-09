@@ -63,11 +63,6 @@ class EventoRepository(context: Context) {
 
         if (validaciones.validarEvento(eventoNuevo)) {
 
-            if (!validaciones.validarEventoDuplicado(eventoNuevo, eventos)) {
-                Log.d("VALIDACION", "Ya existe otro evento con ese título, fecha y hora")
-                return
-            }
-
             val posicion = eventos.indexOfFirst { it.id == eventoNuevo.id }
 
             if (posicion != -1) {
@@ -78,6 +73,11 @@ class EventoRepository(context: Context) {
 
             } else {
                 Log.d("VALIDACION", "No se ha encontrado el evento")
+            }
+
+            if (!validaciones.validarEventoDuplicado(eventoNuevo, eventos)) {
+                Log.d("VALIDACION", "Ya existe otro evento con ese título, fecha y hora")
+                return
             }
 
         } else {

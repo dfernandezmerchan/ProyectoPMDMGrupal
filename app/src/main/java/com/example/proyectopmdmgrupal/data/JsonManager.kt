@@ -10,6 +10,10 @@ import java.io.File
 // incluido el JSON donde guardaremos los eventos.
 class JsonManager(private val context: Context) {
 
+    init {
+        crearArchivoInicial()
+    }
+
     fun crearArchivoInicial() {
 
         //File localiza el archivo en el almacenamiento interno

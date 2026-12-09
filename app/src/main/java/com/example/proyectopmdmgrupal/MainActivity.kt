@@ -1,14 +1,10 @@
 package com.example.proyectopmdmgrupal
 
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.proyectopmdmgrupal.data.EventoRepository
-import com.example.proyectopmdmgrupal.data.JsonManager
-import com.example.proyectopmdmgrupal.model.Evento
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -22,11 +18,6 @@ class MainActivity : AppCompatActivity() {
         }
 
 
-        val jsonManager = JsonManager(this)
-
-        jsonManager.crearArchivoInicial()
-
-        val repository = EventoRepository(this)
 
 
     }
