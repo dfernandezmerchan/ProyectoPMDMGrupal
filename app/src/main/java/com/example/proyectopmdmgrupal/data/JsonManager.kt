@@ -36,6 +36,10 @@ class JsonManager(private val context: Context) {
     //crea una lista de objetos tipo evento que son rellenados con contenido del json
     fun leerEventos(): MutableList<Evento> {
 
+
+
+
+
         //creamos una lista a la que le vamos a meter objetos tipo eventos
         val listaEventos = mutableListOf<Evento>()
 
@@ -45,6 +49,8 @@ class JsonManager(private val context: Context) {
 
         //leemos el contenido del archivo
         val contenido = archivo.readText()
+
+
 
         //el contenido es simplemente texto
         //con JSONArray lo interpretamos como una lista de elementos json
@@ -77,6 +83,28 @@ class JsonManager(private val context: Context) {
         //la devolvemos
         return listaEventos
     }
+
+    fun obtenerEventosPorFecha(fecha: String): List<Evento> {
+
+        // Obtenemos todos los eventos del JSON
+        val eventos = leerEventos()
+
+        // Creamos una lista con los eventos de ese día
+        val eventosDelDia = mutableListOf<Evento>()
+
+        // Recorremos todos los eventos
+        for (evento in eventos) {
+
+            // Comprobamos si la fecha coincide
+            if (evento.fechaInicio == fecha) {
+                eventosDelDia.add(evento)
+            }
+        }
+
+        // Devolvemos los eventos encontrados
+        return eventosDelDia
+    }
+
 
     //recibe por parametros una lista de eventos
     fun guardarEventos(eventos: List<Evento>) {

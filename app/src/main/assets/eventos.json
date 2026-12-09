@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "id": 1,
+    "titulo": "Evento de prueba",
+    "descripcion": "Este es un evento para comprobar que la tarjeta funciona.",
+    "fechaInicio": "2026-12-09",
+    "fechaFin": "2026-12-09",
+    "horaInicio": "18:00",
+    "horaFin": "20:00",
+    "nombreLugar": "Centro de pruebas",
+    "direccion": "Calle de prueba 1",
+    "ciudad": "Sevilla",
+    "categoria": "Ocio"
+  }
+]

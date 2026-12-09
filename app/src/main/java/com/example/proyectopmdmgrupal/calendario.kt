@@ -6,6 +6,7 @@ import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -20,6 +21,7 @@ import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import com.example.proyectopmdmgrupal.data.JsonManager
 
 class calendario : AppCompatActivity() {
 
@@ -27,6 +29,7 @@ class calendario : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val jsonManager = JsonManager(this)
 
         enableEdgeToEdge()
         setContentView(R.layout.activity_calendario)
@@ -42,6 +45,10 @@ class calendario : AppCompatActivity() {
         val textoMes = findViewById<TextView>(R.id.textoMes)
         val mesAnterior = findViewById<TextView>(R.id.mesAnterior)
         val mesSiguiente = findViewById<TextView>(R.id.mesSiguiente)
+
+        val tituloEvento = findViewById<TextView>(R.id.tituloEvento)
+        val descripcionEvento = findViewById<TextView>(R.id.descripcionEvento)
+        val categoriaEvento = findViewById<TextView>(R.id.categoriaEvento)
 
         val mesActual = YearMonth.now()
         val diasSemana = daysOfWeek()
@@ -71,18 +78,33 @@ class calendario : AppCompatActivity() {
                     }
 
                     // Mostrar la tarjeta del evento
-                    if (dia.date.dayOfMonth == 5 ||
-                        dia.date.dayOfMonth == 10 ||
-                        dia.date.dayOfMonth == 15) {
+                    // Convertimos la fecha seleccionada a texto
+                    val fecha = dia.date.toString()
 
+                    // Obtenemos los eventos de ese día
+                    val eventos = jsonManager.obtenerEventosPorFecha(fecha)
+
+                    Toast.makeText(this@calendario, "Eventos encontrados: ${eventos.size}", Toast.LENGTH_SHORT).show()
+                    // Comprobamos si hay eventos
+                    // Comprobamos si hay eventos
+                    if (eventos.isNotEmpty()) {
+
+                        // Cogemos el primer evento
+                        val evento = eventos[0]
+
+                        // Rellenamos los TextView
+                        tituloEvento.text = evento.titulo
+                        descripcionEvento.text = evento.descripcion
+                        categoriaEvento.text = evento.categoria
+
+                        // Mostramos la tarjeta
                         tarjetaEvento.visibility = View.VISIBLE
 
                     } else {
-                        tarjetaEvento.visibility = View.GONE
-                    }
 
-                    if (fechaAnterior != null) {
-                        calendarView.notifyDateChanged(fechaAnterior)
+                        // Ocultamos la tarjeta si no hay eventos
+                        tarjetaEvento.visibility = View.GONE
+
                     }
                 }
             }
