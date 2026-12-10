@@ -1,5 +1,6 @@
 package com.example.proyectopmdmgrupal
 
+import com.example.proyectopmdmgrupal.model.MenuInferior
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -13,6 +14,9 @@ class MainActivity : AppCompatActivity() {
 
         // Pongo el saludo en la cabecera
         Cabecera.configurar(this, "Hola! USER")
+
+        // Activo el menú de abajo con "Inicio" marcado
+        MenuInferior.configurar(this, R.id.inicio)
 
         // Lista de eventos
         val eventoTarjetas = listOf(

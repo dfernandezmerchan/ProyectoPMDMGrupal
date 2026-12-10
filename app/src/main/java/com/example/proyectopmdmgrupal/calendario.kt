@@ -1,6 +1,7 @@
 
 package com.example.proyectopmdmgrupal
 
+import com.example.proyectopmdmgrupal.model.MenuInferior
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
@@ -34,8 +35,12 @@ class calendario : AppCompatActivity() {
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+            // Ya he dejado el hueco aquí, así el menú de abajo no añade otro
+            WindowInsetsCompat.CONSUMED
         }
+
+        // Activo el menú de abajo con "Calendario" marcado
+        MenuInferior.configurar(this, R.id.calendario)
 
         val calendarView = findViewById<CalendarView>(R.id.calendarView)
         val tarjetaEvento = findViewById<androidx.cardview.widget.CardView>(R.id.tarjetaEvento)
