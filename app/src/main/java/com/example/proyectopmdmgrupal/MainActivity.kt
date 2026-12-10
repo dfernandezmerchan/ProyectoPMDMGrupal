@@ -11,6 +11,9 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        // Pongo el saludo en la cabecera
+        Cabecera.configurar(this, "Hola! USER")
+
         // Lista de eventos
         val eventoTarjetas = listOf(
             Evento_tarjeta("Feria de Ciencias 2026", "30 SEP", "9:00 - 13:00", "🔬", 150, 82, destacado = true),

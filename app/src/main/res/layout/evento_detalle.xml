@@ -6,6 +6,7 @@
     android:background="@color/Fondo"
     android:fitsSystemWindows="true">
 
+
     <!-- El ScrollView  -->
     <LinearLayout
         android:layout_width="match_parent"
