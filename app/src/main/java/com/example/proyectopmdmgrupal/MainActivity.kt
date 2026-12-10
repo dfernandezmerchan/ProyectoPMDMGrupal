@@ -1,12 +1,16 @@
 package com.example.proyectopmdmgrupal
 
-import com.example.proyectopmdmgrupal.model.MenuInferior
+import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.proyectopmdmgrupal.data.EventoRepository
+import com.example.proyectopmdmgrupal.model.MenuInferior
 
 class MainActivity : AppCompatActivity() {
+
+    private lateinit var rvEventos: RecyclerView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -18,16 +22,21 @@ class MainActivity : AppCompatActivity() {
         // Activo el menú de abajo con "Inicio" marcado
         MenuInferior.configurar(this, R.id.inicio)
 
-        // Lista de eventos
-        val eventoTarjetas = listOf(
-            Evento_tarjeta("Feria de Ciencias 2026", "30 SEP", "9:00 - 13:00", "🔬", 150, 82, destacado = true),
-            Evento_tarjeta("Torneo de Fútbol Sala", "5 OCT", "16:00 - 19:00", "⚽", 64, 40),
-            Evento_tarjeta("Concierto de Navidad", "18 DIC", "18:00 - 20:00", "🎵", 210, 120, destacado = true)
-        )
-
-        // Mostrar la lista en pantalla
-        val rvEventos = findViewById<RecyclerView>(R.id.rvEventos)
+        // Preparo la lista (los datos los meto en onResume)
+        rvEventos = findViewById(R.id.rvEventos)
         rvEventos.layoutManager = LinearLayoutManager(this)
-        rvEventos.adapter = EventoAdapter(eventoTarjetas)
+
+        // Botón flotante: abre el formulario para crear un evento
+        findViewById<android.view.View>(R.id.btnNuevoEvento).setOnClickListener {
+            startActivity(Intent(this, CrearEventoActivity::class.java))
+        }
+    }
+
+    // onResume se ejecuta cada vez que vuelvo a esta pantalla.
+    // Así, si acabo de crear un evento, la lista ya sale actualizada.
+    override fun onResume() {
+        super.onResume()
+        val eventos = EventoRepository(this).listarEventos()
+        rvEventos.adapter = EventoAdapter(eventos)
     }
 }

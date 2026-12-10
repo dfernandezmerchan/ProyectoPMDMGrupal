@@ -7,10 +7,11 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.example.proyectopmdmgrupal.model.Evento
 
 // Adaptador de la lista de eventos de la pantalla de inicio.
-// Se encarga de crear cada tarjeta y rellenarla con los datos de su evento.
-class EventoAdapter(private val eventos: List<Evento_tarjeta>) :
+// Ahora usa los eventos del JSON (clase Evento), que tienen cada uno su id.
+class EventoAdapter(private val eventos: List<Evento>) :
     RecyclerView.Adapter<EventoAdapter.EventoViewHolder>() {
 
     // Guardo las vistas de una tarjeta para no tener que buscarlas cada vez
@@ -35,28 +36,21 @@ class EventoAdapter(private val eventos: List<Evento_tarjeta>) :
         val evento = eventos[position]
 
         holder.tvTitulo.text = evento.titulo
-        holder.tvFechaHora.text = "📅 ${evento.fecha}     ⏰ ${evento.hora}"
-        holder.tvEmoji.text = evento.emoji
-        holder.tvInteresados.text = "❤️ ${evento.interesados} interesados"
-        holder.tvAsistentes.text = "👥 ${evento.asistentes} asistirán"
+        holder.tvFechaHora.text = "📅 ${evento.fechaInicio}     ⏰ ${evento.horaInicio} - ${evento.horaFin}"
+        holder.tvEmoji.text = emojiDeCategoria(evento.categoria)
 
-        // La etiqueta "Destacado" solo la enseño si el evento es destacado
-        holder.tvDestacado.visibility = if (evento.destacado) View.VISIBLE else View.GONE
+        // En estos dos huecos pongo el lugar y la categoría
+        holder.tvInteresados.text = "📍 ${evento.nombreLugar}"
+        holder.tvAsistentes.text = "🏷️ ${evento.categoria}"
 
-        // Al pulsar la tarjeta abro la pantalla de detalle.
-        // Le paso todos los datos del evento con putExtra.
+        // Los eventos del JSON no tienen "destacado", así que oculto la etiqueta
+        holder.tvDestacado.visibility = View.GONE
+
+        // Al pulsar la tarjeta abro el detalle y SOLO le paso el id.
+        // El detalle ya buscará el evento entero con ese id.
         holder.itemView.setOnClickListener {
             val intent = Intent(it.context, DetalleEventoActivity::class.java)
-            intent.putExtra("titulo", evento.titulo)
-            intent.putExtra("emoji", evento.emoji)
-            intent.putExtra("interesados", evento.interesados)
-            intent.putExtra("asistentes", evento.asistentes)
-            intent.putExtra("fecha", evento.fecha)
-            intent.putExtra("hora", evento.hora)
-            intent.putExtra("lugar", evento.lugar)
-            intent.putExtra("categoria", evento.categoria)
-            intent.putExtra("descripcion", evento.descripcion)
-            intent.putExtra("requisitos", evento.requisitos)
+            intent.putExtra("id", evento.id)
             it.context.startActivity(intent)
         }
 
@@ -68,4 +62,17 @@ class EventoAdapter(private val eventos: List<Evento_tarjeta>) :
 
     // Número de tarjetas que hay que mostrar
     override fun getItemCount(): Int = eventos.size
+}
+
+// Devuelve un emoji según la categoría del evento.
+// La pongo fuera de la clase para poder usarla también en el detalle.
+fun emojiDeCategoria(categoria: String): String {
+    return when (categoria) {
+        "Académico" -> "📚"
+        "Ciencias" -> "🔬"
+        "Deportivo" -> "⚽"
+        "Cultural" -> "🎭"
+        "Música" -> "🎵"
+        else -> "📌"
+    }
 }
