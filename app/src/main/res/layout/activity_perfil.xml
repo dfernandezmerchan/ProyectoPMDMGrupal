@@ -14,7 +14,7 @@
         android:id="@+id/headerReservado"
         android:layout_width="0dp"
         android:layout_height="85dp"
-        android:background="#9C27B0"
+        android:background="#24F6E1"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -100,7 +100,7 @@
                 app:iconTint="#1C1B1F"
                 app:layout_constraintBottom_toBottomOf="@+id/cardFotoPerfil"
                 app:layout_constraintStart_toStartOf="parent"
-                app:strokeColor="#9C27B0"
+                app:strokeColor="#2799B0"
                 app:strokeWidth="1.5dp" />
 
             <!-- Contenedor lavanda de Información Personal -->
@@ -166,7 +166,7 @@
                         android:id="@+id/tvNombre"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Nombre: ---"
+                        android:text="Nombre: Usuario"
                         android:textColor="#49454F"
                         android:textSize="14sp" />
 
@@ -175,7 +175,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:text="Edad: ---"
+                        android:text="Edad: 18 años"
                         android:textColor="#49454F"
                         android:textSize="14sp" />
 
@@ -192,7 +192,7 @@
                         android:id="@+id/tvCorreo"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Correo electrónico: ---"
+                        android:text="Correo electrónico: usuario@gmail.com"
                         android:textColor="#49454F"
                         android:textSize="14sp" />
 
@@ -201,7 +201,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:text="Número teléfono: ---"
+                        android:text="Número teléfono: 123456789"
                         android:textColor="#49454F"
                         android:textSize="14sp" />
 
@@ -218,7 +218,7 @@
                         android:id="@+id/tvEdificio"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Edificio: ---"
+                        android:text="Edificio: 3"
                         android:textColor="#49454F"
                         android:textSize="14sp" />
 
@@ -227,7 +227,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:text="Aula: ---"
+                        android:text="Aula: 4A"
                         android:textColor="#49454F"
                         android:textSize="14sp" />
 
@@ -236,7 +236,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:text="Estudiando: ---"
+                        android:text="Estudiando: Fisica"
                         android:textColor="#49454F"
                         android:textSize="14sp" />
 
