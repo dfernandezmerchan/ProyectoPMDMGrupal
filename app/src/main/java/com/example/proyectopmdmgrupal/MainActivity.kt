@@ -36,7 +36,8 @@ class MainActivity : AppCompatActivity() {
     // Así, si acabo de crear un evento, la lista ya sale actualizada.
     override fun onResume() {
         super.onResume()
-        val eventos = EventoRepository(this).listarEventos()
+        // Solo enseño los eventos que no han terminado
+        val eventos = EventoRepository(this).listarEventosProximos()
         rvEventos.adapter = EventoAdapter(eventos)
     }
 }

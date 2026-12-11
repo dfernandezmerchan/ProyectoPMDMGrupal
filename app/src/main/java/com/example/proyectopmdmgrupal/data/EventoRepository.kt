@@ -3,6 +3,9 @@ package com.example.proyectopmdmgrupal.data
 import android.content.Context
 import android.util.Log
 import com.example.proyectopmdmgrupal.model.Evento
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class EventoRepository(context: Context) {
 
@@ -18,6 +21,16 @@ class EventoRepository(context: Context) {
 
     fun listarEventos(): List<Evento> {
         return eventos
+    }
+
+    // Devuelve solo los eventos que todavía no han terminado.
+    // Junto la fecha y hora de fin ("2026-12-20 13:00") y la comparo con la de ahora.
+    // Como las dos van en formato año-mes-día hora:minutos, se pueden comparar como texto.
+    fun listarEventosProximos(): List<Evento> {
+        val formato = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.ROOT)
+        val ahora = formato.format(Date())
+
+        return eventos.filter { "${it.fechaFin} ${it.horaFin}" >= ahora }
     }
 
     fun buscarEventoPorId(id: Int): Evento? {
