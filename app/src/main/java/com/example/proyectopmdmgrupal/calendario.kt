@@ -27,6 +27,8 @@ class calendario : AppCompatActivity() {
     // Guardo el día que está pulsado para pintarlo en azul
     private var fechaSeleccionada: LocalDate? = null
 
+    private var fechasConEventos = setOf<String>()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -45,6 +47,7 @@ class calendario : AppCompatActivity() {
 
         // Con esto leo los eventos guardados en el JSON
         val jsonManager = JsonManager(this)
+
 
         // Busco las vistas de la pantalla
         val calendarView = findViewById<CalendarView>(R.id.calendarView)
@@ -110,13 +113,28 @@ class calendario : AppCompatActivity() {
                 if (data.position == DayPosition.MonthDate) {
                     container.texto.visibility = View.VISIBLE
 
-                    if (data.date == fechaSeleccionada) {
-                        // Día pulsado: círculo azul con el número en blanco
-                        container.texto.setTextColor(Color.WHITE)
+                    // Compruebo qué color debe tener el día
+                    val colorFondo = when {
+                        data.date == fechaSeleccionada -> Color.BLUE
+                        data.date == LocalDate.now() -> Color.rgb(114, 84, 232)
+                        fechasConEventos.contains(data.date.toString()) -> Color.rgb(190, 235, 205)
+                        else -> null
+                    }
+
+                    if (colorFondo != null) {
                         val fondo = GradientDrawable()
                         fondo.shape = GradientDrawable.OVAL
-                        fondo.setColor(Color.BLUE)
+                        fondo.setColor(colorFondo)
+
                         container.texto.background = fondo
+
+                        // Texto blanco para los días seleccionados y el día actual
+                        if (data.date == fechaSeleccionada || data.date == LocalDate.now()) {
+                            container.texto.setTextColor(Color.WHITE)
+                        } else {
+                            container.texto.setTextColor(Color.rgb(30, 100, 50))
+                        }
+
                     } else {
                         container.texto.setTextColor(Color.BLACK)
                         container.texto.background = null
@@ -152,6 +170,19 @@ class calendario : AppCompatActivity() {
             }
         }
     }
+
+    override fun onResume() {
+        super.onResume()
+
+        val jsonManager = JsonManager(this)
+
+        fechasConEventos = jsonManager.leerEventos().map {
+            it.fechaInicio
+        }.toSet()
+
+        findViewById<CalendarView>(R.id.calendarView).notifyCalendarChanged()
+    }
+
 }
 
 // Cada casilla de día del calendario
