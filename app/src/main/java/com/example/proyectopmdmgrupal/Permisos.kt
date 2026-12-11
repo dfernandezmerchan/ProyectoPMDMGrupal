@@ -64,8 +64,6 @@ class Permisos(private val activity: AppCompatActivity) {
 
         if (permisosFaltantes.isNotEmpty()) {
             lanzadorPermisos.launch(permisosFaltantes.toTypedArray())
-        } else {
-            mostrarNotificacionPermisosAceptados()
         }
     }
 
