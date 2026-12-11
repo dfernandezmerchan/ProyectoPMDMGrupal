@@ -1,0 +1,78 @@
+package com.example.proyectopmdmgrupal
+
+import android.content.Intent
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+import com.example.proyectopmdmgrupal.model.Evento
+
+// Adaptador de la lista de eventos de la pantalla de inicio.
+// Ahora usa los eventos del JSON (clase Evento), que tienen cada uno su id.
+class EventoAdapter(private val eventos: List<Evento>) :
+    RecyclerView.Adapter<EventoAdapter.EventoViewHolder>() {
+
+    // Guardo las vistas de una tarjeta para no tener que buscarlas cada vez
+    class EventoViewHolder(vista: View) : RecyclerView.ViewHolder(vista) {
+        val tvDestacado: TextView = vista.findViewById(R.id.tvDestacado)
+        val tvTitulo: TextView = vista.findViewById(R.id.tvTitulo)
+        val tvFechaHora: TextView = vista.findViewById(R.id.tvFechaHora)
+        val tvEmoji: TextView = vista.findViewById(R.id.tvEmoji)
+        val tvInteresados: TextView = vista.findViewById(R.id.tvInteresados)
+        val tvAsistentes: TextView = vista.findViewById(R.id.tvAsistentes)
+        val btnVerMas: Button = vista.findViewById(R.id.btnVerMas)
+    }
+
+    // Creo una tarjeta vacía a partir del diseño item_evento.xml
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): EventoViewHolder {
+        val vista = LayoutInflater.from(parent.context).inflate(R.layout.item_evento, parent, false)
+        return EventoViewHolder(vista)
+    }
+
+    // Relleno la tarjeta con los datos del evento que toca
+    override fun onBindViewHolder(holder: EventoViewHolder, position: Int) {
+        val evento = eventos[position]
+
+        holder.tvTitulo.text = evento.titulo
+        holder.tvFechaHora.text = "📅 ${evento.fechaInicio}     ⏰ ${evento.horaInicio} - ${evento.horaFin}"
+        holder.tvEmoji.text = emojiDeCategoria(evento.categoria)
+
+        // En estos dos huecos pongo el lugar y la categoría
+        holder.tvInteresados.text = "📍 ${evento.nombreLugar}"
+        holder.tvAsistentes.text = "🏷️ ${evento.categoria}"
+
+        // Los eventos del JSON no tienen "destacado", así que oculto la etiqueta
+        holder.tvDestacado.visibility = View.GONE
+
+        // Al pulsar la tarjeta abro el detalle y SOLO le paso el id.
+        // El detalle ya buscará el evento entero con ese id.
+        holder.itemView.setOnClickListener {
+            val intent = Intent(it.context, DetalleEventoActivity::class.java)
+            intent.putExtra("id", evento.id)
+            it.context.startActivity(intent)
+        }
+
+        // El botón "Ver más" hace lo mismo que pulsar la tarjeta
+        holder.btnVerMas.setOnClickListener {
+            holder.itemView.performClick()
+        }
+    }
+
+    // Número de tarjetas que hay que mostrar
+    override fun getItemCount(): Int = eventos.size
+}
+
+// Devuelve un emoji según la categoría del evento.
+// La pongo fuera de la clase para poder usarla también en el detalle.
+fun emojiDeCategoria(categoria: String): String {
+    return when (categoria) {
+        "Académico" -> "📚"
+        "Ciencias" -> "🔬"
+        "Deportivo" -> "⚽"
+        "Cultural" -> "🎭"
+        "Música" -> "🎵"
+        else -> "📌"
+    }
+}
