@@ -3,7 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!-- PERMISOS -->
-    <!--__________-->
+    <!-- __________ -->
+
 
     <!-- Notificaciones (Android 13+) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -30,23 +31,23 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.ProyectoPMDMGrupal">
-
         <activity
             android:name=".CrearEventoActivity"
             android:exported="false" />
-
         <activity
             android:name=".DetalleEventoActivity"
             android:exported="false" />
+        <activity
+            android:name=".calendario"
+            android:exported="false" />
 
-        <!--Botones navegacion para notificacionse y perfil-->
+        <!-- Botones navegacion para notificacionse y perfil -->
         <activity
             android:name=".Notificaciones"
             android:exported="false" />
         <activity
             android:name=".Perfil"
             android:exported="false" />
-
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -63,6 +64,10 @@
             android:name=".NotificacionReceiver"
             android:exported="false" />
 
+        <activity
+            android:name=".editar_perfil"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

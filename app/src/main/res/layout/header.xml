@@ -43,7 +43,7 @@
         android:layout_height="56dp"
         android:background="@drawable/circulo_blanco"
         android:contentDescription="@string/persona"
-        android:padding="10dp"
         android:src="@drawable/icono_persona"
-        app:tint="@color/azul" />
+        android:scaleType="centerCrop"
+        android:clipToOutline="true" />
 </LinearLayout>

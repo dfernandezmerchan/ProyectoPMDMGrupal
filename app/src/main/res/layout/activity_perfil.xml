@@ -6,235 +6,299 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
+    android:background="#F6F5FA"
     tools:context=".Perfil">
 
-    <!--Header-->
+    <!-- Cabecera -->
     <include
         android:id="@+id/includeHeader"
         layout="@layout/header"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- ScrollView -->
+    <!-- Contenido desplazable -->
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
-        app:layout_constraintBottom_toTopOf="@id/bottomNav"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:clipToPadding="false"
+        app:layout_constraintTop_toBottomOf="@id/includeHeader"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/includeHeader">
+        app:layout_constraintEnd_toEndOf="parent">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingBottom="24dp">
+            android:orientation="vertical"
+            android:padding="20dp">
 
-            <!-- Título "Mi perfil" -->
+            <!-- Título -->
             <TextView
                 android:id="@+id/tvTituloPerfil"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginTop="20dp"
                 android:text="Mi perfil"
-                android:textColor="#000000"
-                android:textSize="22sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                android:textColor="#25233A"
+                android:textSize="24sp"
+                android:textStyle="bold" />
 
-            <!-- Línea subrayada bajo "Mi perfil" -->
-            <View
-                android:id="@+id/lineaSubrayadoPerfil"
-                android:layout_width="0dp"
-                android:layout_height="2dp"
-                android:layout_marginTop="2dp"
-                android:background="#000000"
-                app:layout_constraintEnd_toEndOf="@+id/tvTituloPerfil"
-                app:layout_constraintStart_toStartOf="@+id/tvTituloPerfil"
-                app:layout_constraintTop_toBottomOf="@+id/tvTituloPerfil" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Tu información personal"
+                android:textColor="#858397"
+                android:textSize="14sp" />
 
-            <!-- Espacio circular para la foto de perfil -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEditarPerfil"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Editar perfil"
+                android:textAllCaps="false"
+                app:cornerRadius="12dp"
+                android:textColor="@android:color/white" />
+
+            <!-- Foto de perfil -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardFotoPerfil"
-                android:layout_width="175dp"
-                android:layout_height="175dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="20dp"
-                app:cardBackgroundColor="#3FC4F4"
-                app:cardCornerRadius="88dp"
-                app:cardElevation="2dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
+                android:layout_width="116dp"
+                android:layout_height="116dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="24dp"
+                app:cardBackgroundColor="#E6DFFF"
+                app:cardCornerRadius="58dp"
+                app:cardElevation="3dp">
 
                 <ImageView
                     android:id="@+id/ivFotoPerfil"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:contentDescription="Foto de perfil"
-                    android:padding="28dp"
+                    android:padding="25dp"
                     android:scaleType="centerInside"
                     android:src="@android:drawable/ic_menu_myplaces"
-                    app:tint="#1C1B1F" />
+                    app:tint="#7254E8" />
+
             </androidx.cardview.widget.CardView>
 
+            <!-- Saludo -->
+            <TextView
+                android:id="@+id/tvSaludoUsuario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="¡Hola, usuario!"
+                android:textColor="#25233A"
+                android:textSize="21sp"
+                android:textStyle="bold" />
 
-            <!-- Contenedor lavanda de Información Personal -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="Bienvenido a tu espacio personal"
+                android:textColor="#858397"
+                android:textSize="13sp" />
+
+            <!-- Tarjeta de información personal -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardInfoPersonal"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="18dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginEnd="18dp"
-                app:cardBackgroundColor="#83C0C9EF"
-                app:cardCornerRadius="28dp"
-                app:cardElevation="0dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/cardFotoPerfil">
+                android:layout_marginTop="26dp"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="2dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="24dp">
+                    android:padding="20dp">
 
-                    <!-- Icono superior centrado (credencial/perfil) -->
-                    <ImageView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:layout_gravity="center_horizontal"
-                        android:contentDescription="Icono credencial"
-                        android:src="@android:drawable/ic_menu_info_details"
-                        app:tint="#5D566A" />
-
-                    <!-- Saludo centrado -->
-                    <TextView
-                        android:id="@+id/tvSaludoUsuario"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center_horizontal"
-                        android:layout_marginTop="10dp"
-                        android:text="Hola, usuario!"
-                        android:textColor="#1C1B1F"
-                        android:textSize="22sp" />
-
-                    <!-- Subtítulo "Información personal" subrayado -->
+                    <!-- Encabezado -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="18dp"
                         android:text="Información personal"
-                        android:textColor="#49454F"
-                        android:textSize="17sp"
-                        android:textStyle="bold|italic" />
+                        android:textColor="#25233A"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
 
                     <View
-                        android:layout_width="175dp"
-                        android:layout_height="1.5dp"
-                        android:layout_marginTop="2dp"
-                        android:layout_marginBottom="16dp"
-                        android:background="#49454F" />
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="14dp"
+                        android:background="#EEEEF3" />
 
-                    <!-- Bloque 1: Nombre y Edad (solo texto) -->
+                    <!-- Nombre -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="NOMBRE"
+                        android:textColor="#858397"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
                     <TextView
                         android:id="@+id/tvNombre"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Nombre: Usuario"
-                        android:textColor="#49454F"
-                        android:textSize="14sp" />
+                        android:layout_marginTop="4dp"
+                        android:text="Usuario"
+                        android:textColor="#302E40"
+                        android:textSize="15sp" />
+
+                    <!-- Edad -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="EDAD"
+                        android:textColor="#858397"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvEdad"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="Edad: 18 años"
-                        android:textColor="#49454F"
-                        android:textSize="14sp" />
+                        android:layout_marginTop="4dp"
+                        android:text="18 años"
+                        android:textColor="#302E40"
+                        android:textSize="15sp" />
+
+                    <!-- Correo -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="16dp"
+                        android:background="#EEEEF3" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:layout_marginBottom="4dp"
-                        android:text="-"
-                        android:textColor="#49454F" />
+                        android:layout_marginTop="16dp"
+                        android:text="CORREO ELECTRÓNICO"
+                        android:textColor="#858397"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
 
-                    <!-- Bloque 2: Correo y Teléfono (solo texto) -->
                     <TextView
                         android:id="@+id/tvCorreo"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Correo electrónico: usuario@gmail.com"
-                        android:textColor="#49454F"
-                        android:textSize="14sp" />
+                        android:layout_marginTop="4dp"
+                        android:text="usuario@gmail.com"
+                        android:textColor="#302E40"
+                        android:textSize="15sp" />
+
+                    <!-- Teléfono -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="TELÉFONO"
+                        android:textColor="#858397"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvTelefono"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="Número teléfono: 123456789"
-                        android:textColor="#49454F"
-                        android:textSize="14sp" />
+                        android:layout_marginTop="4dp"
+                        android:text="123456789"
+                        android:textColor="#302E40"
+                        android:textSize="15sp" />
+
+                    <!-- Datos académicos -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="16dp"
+                        android:background="#EEEEF3" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:layout_marginBottom="4dp"
-                        android:text="-"
-                        android:textColor="#49454F" />
+                        android:layout_marginTop="16dp"
+                        android:text="INFORMACIÓN ACADÉMICA"
+                        android:textColor="#7254E8"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
 
-                    <!-- Bloque 3: Edificio, Aula y Estudiando (solo texto) -->
+                    <!-- Edificio -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="EDIFICIO"
+                        android:textColor="#858397"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
                     <TextView
                         android:id="@+id/tvEdificio"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Edificio: 3"
-                        android:textColor="#49454F"
-                        android:textSize="14sp" />
+                        android:layout_marginTop="4dp"
+                        android:text="3"
+                        android:textColor="#302E40"
+                        android:textSize="15sp" />
+
+                    <!-- Aula -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="AULA"
+                        android:textColor="#858397"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvAula"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="Aula: 4A"
-                        android:textColor="#49454F"
-                        android:textSize="14sp" />
+                        android:layout_marginTop="4dp"
+                        android:text="4A"
+                        android:textColor="#302E40"
+                        android:textSize="15sp" />
+
+                    <!-- Estudios -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="ESTUDIOS"
+                        android:textColor="#858397"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvEstudiando"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="Estudiando: Fisica"
-                        android:textColor="#49454F"
-                        android:textSize="14sp" />
+                        android:layout_marginTop="4dp"
+                        android:text="Física"
+                        android:textColor="#302E40"
+                        android:textSize="15sp" />
 
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
     </ScrollView>
-
-    <!--Footer-->
-    <include
-        android:id="@+id/bottomNav"
-        layout="@layout/menu_inferior"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
