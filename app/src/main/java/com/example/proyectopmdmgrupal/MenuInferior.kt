@@ -34,8 +34,12 @@ object MenuInferior {
                 // Abro la pantalla. Con REORDER_TO_FRONT, si ya estaba abierta
                 // la traigo delante en vez de crear otra nueva encima.
                 val intent = Intent(activity, destino)
-                intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
                 activity.startActivity(intent)
+
+                activity.overridePendingTransition(
+                    android.R.anim.fade_in,
+                    android.R.anim.fade_out
+                )
             }
 
             // Devuelvo false para que aquí no cambie el botón marcado:
