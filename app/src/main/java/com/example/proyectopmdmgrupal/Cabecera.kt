@@ -12,7 +12,14 @@ import android.widget.Toast
 object Cabecera {
 
     fun configurar(activity: Activity, texto: String) {
-        activity.findViewById<TextView>(R.id.tvSaludo).text = texto
+        val preferencias = activity.getSharedPreferences("perfil", Activity.MODE_PRIVATE)
+        val nombre = preferencias.getString("nombre", "")
+
+        if (nombre.isNullOrBlank()) {
+            activity.findViewById<TextView>(R.id.tvSaludo).text = "Hola! USER"
+        } else {
+            activity.findViewById<TextView>(R.id.tvSaludo).text = "Hola! $nombre"
+        }
 
         val imagenPerfil = activity.findViewById<ImageView>(R.id.ivAvatar)
 
@@ -34,5 +41,18 @@ object Cabecera {
         } else {
             imagen.setImageResource(R.drawable.icono_persona)
         }
+    }
+
+    fun actualizarNombre(activity: Activity) {
+        val preferencias = activity.getSharedPreferences("perfil", Activity.MODE_PRIVATE)
+        val nombre = preferencias.getString("nombre", "")
+
+        val texto = if (nombre.isNullOrBlank()) {
+            "Hola! USER"
+        } else {
+            "Hola! $nombre"
+        }
+
+        activity.findViewById<TextView>(R.id.tvSaludo).text = texto
     }
 }

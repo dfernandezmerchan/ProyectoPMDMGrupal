@@ -90,6 +90,7 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         cargarEventos()
+        Cabecera.actualizarNombre(this)
     }
 
     private fun cargarEventos() {
