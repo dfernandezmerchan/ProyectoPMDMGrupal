@@ -10,6 +10,7 @@ import androidx.core.app.NotificationCompat
 
 class NotificacionReceiver : BroadcastReceiver() {
 
+    //ENTRADA de texto y datos
     override fun onReceive(context: Context, intent: Intent) {
         val idEvento = intent.getIntExtra("ID_EVENTO", System.currentTimeMillis().toInt())
         val titulo = intent.getStringExtra("TITULO") ?: "Evento próximo"
@@ -30,6 +31,7 @@ class NotificacionReceiver : BroadcastReceiver() {
             notificationManager.createNotificationChannel(canal)
         }
 
+        //DISEÑO de notificacion
         val notificacion = NotificationCompat.Builder(context, canalId)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentTitle("📅 ¡En 2 días: $titulo!")

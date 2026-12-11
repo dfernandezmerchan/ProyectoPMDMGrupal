@@ -43,6 +43,8 @@ class Notificaciones : AppCompatActivity() {
         cargarNotificacionesDesdeJson()
     }
 
+
+    //LECTURA JSON y sincronizacion con archivo
     private fun cargarNotificacionesDesdeJson() {
         contenedor.removeAllViews()
 
@@ -75,6 +77,8 @@ class Notificaciones : AppCompatActivity() {
         }
     }
 
+
+    //CREACION TARJETA, como se creara cada una y con que vista
     private fun crearCardNotificacion(
         evento: Evento,
         eliminadas: MutableSet<String>
@@ -155,6 +159,9 @@ class Notificaciones : AppCompatActivity() {
         return cardView
     }
 
+
+
+    //ALARMA calculada para enviar notificacion a los 2 dias
     private fun programarAlarmaDosDiasAntes(evento: Evento) {
         val timestampAviso = calcularTimestampDosDiasAntes(evento.fechaInicio, evento.horaInicio) ?: return
         if (timestampAviso <= System.currentTimeMillis()) return
@@ -177,11 +184,7 @@ class Notificaciones : AppCompatActivity() {
 
         alarmManager.set(AlarmManager.RTC_WAKEUP, timestampAviso, pendingIntent)
     }
-
-    /**
-     * Interpreta fechaInicio ("dd/MM/yyyy" o "yyyy-MM-dd") y horaInicio ("HH:mm")
-     * y resta exactamente 2 días.
-     */
+    //METODO comprobar notificacion 2 dias antes
     private fun calcularTimestampDosDiasAntes(fechaStr: String, horaStr: String): Long? {
         val formatosPosibles = listOf("dd/MM/yyyy HH:mm", "yyyy-MM-dd HH:mm", "dd-MM-yyyy HH:mm")
         val textoCompleto = "${fechaStr.trim()} ${horaStr.trim()}"
@@ -194,7 +197,7 @@ class Notificaciones : AppCompatActivity() {
                 val date = sdf.parse(textoCompleto) ?: continue
                 return Calendar.getInstance().apply {
                     time = date
-                    add(Calendar.DAY_OF_YEAR, -2)
+                    add(Calendar.DAY_OF_YEAR, -2) //ammount de dias menos desde evento para mandar notificacion
                 }.timeInMillis
             } catch (_: Exception) {
             }
