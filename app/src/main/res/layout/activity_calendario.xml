@@ -18,6 +18,8 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
+        <include layout="@layout/header"/>
+
         <!-- CONTENEDOR CALENDARIO -->
         <LinearLayout
             android:layout_width="match_parent"
@@ -76,173 +78,24 @@
         </LinearLayout>
 
         <!-- TARJETA DEL EVENTO (solo se ve si el día tiene evento) -->
-        <androidx.cardview.widget.CardView
-            android:id="@+id/tarjetaEvento"
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvEventosCalendario"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
+            android:layout_weight="1"
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
             android:layout_marginTop="10dp"
-            android:visibility="gone"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@color/blanco">
-
-                <!-- CABECERA DEL EVENTO -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="55dp"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:padding="8dp">
-
-                    <TextView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:gravity="center"
-                        android:text="A"
-                        android:textColor="@color/blanco"
-                        android:textStyle="bold"
-                        android:background="@drawable/circulo_azul" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:layout_marginStart="8dp">
-
-                        <TextView
-                            android:id="@+id/tituloEvento"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Noche de Cine"
-                            android:textStyle="bold"
-                            android:textSize="14sp"
-                            android:textColor="@android:color/black" />
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Club de Cine"
-                            android:textSize="12sp"
-                            android:textColor="@android:color/darker_gray" />
-
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="35dp"
-                        android:layout_height="wrap_content"
-                        android:text="⋮"
-                        android:textSize="24sp"
-                        android:gravity="center" />
-
-                </LinearLayout>
-
-                <!-- IMAGEN DEL EVENTO -->
-                <ImageView
-                    android:id="@+id/imagenEvento"
-                    android:layout_width="match_parent"
-                    android:layout_height="145dp"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/foto_cine"
-                    android:contentDescription="Imagen del evento" />
-
-                <!-- NAVEGACION -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:orientation="horizontal"
-                    android:gravity="center">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:text="🏠" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:text="📅" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:text="❤️" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:text="🔔" />
-
-                </LinearLayout>
-
-                <!-- DESCRIPCION -->
-                <TextView
-                    android:id="@+id/descripcionEvento"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="10dp"
-                    android:text="Proyección de una película elegida previamente por los estudiantes. Se habilitará el salón de actos para disfrutar de una sesión de cine en compañía."
-                    android:textSize="12sp"
-                    android:textColor="@android:color/darker_gray" />
-
-                <!-- BOTON Y FAVORITOS -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:paddingStart="10dp"
-                    android:paddingEnd="10dp"
-                    android:paddingBottom="8dp">
-
-                    <Button
-                        android:id="@+id/botonEvento"
-                        android:layout_width="90dp"
-                        android:layout_height="35dp"
-                        android:text="Déjalo"
-                        android:textSize="12sp"
-                        android:textColor="@color/blanco"
-                        android:backgroundTint="#FF922E" />
-
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="1dp"
-                        android:layout_weight="1" />
-
-                    <TextView
-                        android:layout_width="35dp"
-                        android:layout_height="35dp"
-                        android:gravity="center"
-                        android:text="♥"
-                        android:textSize="25sp"
-                        android:textColor="@android:color/black" />
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-        </androidx.cardview.widget.CardView>
+            android:paddingBottom="12dp"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="true" />
 
         <!-- MENSAJE SIN EVENTOS: va FUERA de la tarjeta, si no se ocultaría con ella -->
         <TextView
             android:id="@+id/tvSinEventos"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
+            android:layout_weight="1"
             android:layout_marginTop="16dp"
             android:gravity="center"
             android:text="No hay eventos disponibles"

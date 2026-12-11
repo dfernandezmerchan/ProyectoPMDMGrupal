@@ -22,12 +22,20 @@ import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.example.proyectopmdmgrupal.data.EventoRepository
+
 class calendario : AppCompatActivity() {
 
     // Guardo el día que está pulsado para pintarlo en azul
     private var fechaSeleccionada: LocalDate? = null
 
     private var fechasConEventos = setOf<String>()
+
+    private lateinit var recyclerEventos: RecyclerView
+    private lateinit var tvSinEventos: TextView
+    private lateinit var repository: EventoRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,13 +45,20 @@ class calendario : AppCompatActivity() {
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            // Ya he dejado el hueco aquí, así el menú de abajo no añade otro
-            WindowInsetsCompat.CONSUMED
+            v.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom)
+            insets
         }
 
         // Activo el menú de abajo con "Calendario" marcado
         MenuInferior.configurar(this, R.id.calendario)
+
+        repository = EventoRepository(this)
+
+        recyclerEventos = findViewById(R.id.rvEventosCalendario)
+        tvSinEventos = findViewById(R.id.tvSinEventos)
+
+        // Los eventos se colocarán uno debajo de otro
+        recyclerEventos.layoutManager = LinearLayoutManager(this)
 
         // Con esto leo los eventos guardados en el JSON
         val jsonManager = JsonManager(this)
@@ -51,13 +66,9 @@ class calendario : AppCompatActivity() {
 
         // Busco las vistas de la pantalla
         val calendarView = findViewById<CalendarView>(R.id.calendarView)
-        val tarjetaEvento = findViewById<androidx.cardview.widget.CardView>(R.id.tarjetaEvento)
-        val tvSinEventos = findViewById<TextView>(R.id.tvSinEventos)
         val textoMes = findViewById<TextView>(R.id.textoMes)
         val mesAnterior = findViewById<TextView>(R.id.mesAnterior)
         val mesSiguiente = findViewById<TextView>(R.id.mesSiguiente)
-        val tituloEvento = findViewById<TextView>(R.id.tituloEvento)
-        val descripcionEvento = findViewById<TextView>(R.id.descripcionEvento)
 
         val mesActual = YearMonth.now()
         val diasSemana = daysOfWeek()
@@ -86,22 +97,8 @@ class calendario : AppCompatActivity() {
                     // Paso la fecha a texto (2026-12-20), que es como está en el JSON
                     val fecha = dia.date.toString()
 
-                    // Leo todos los eventos y me quedo con los que empiezan ese día
-                    val eventos = jsonManager.leerEventos().filter { it.fechaInicio == fecha }
+                    mostrarEventosDelDia(dia.date)
 
-                    if (eventos.isNotEmpty()) {
-                        // Hay eventos: relleno la tarjeta con el primero y la enseño
-                        val evento = eventos[0]
-                        tituloEvento.text = evento.titulo
-                        descripcionEvento.text = evento.descripcion
-
-                        tarjetaEvento.visibility = View.VISIBLE
-                        tvSinEventos.visibility = View.GONE
-                    } else {
-                        // No hay eventos: oculto la tarjeta y enseño el mensaje
-                        tarjetaEvento.visibility = View.GONE
-                        tvSinEventos.visibility = View.VISIBLE
-                    }
                 }
             }
 
@@ -171,16 +168,55 @@ class calendario : AppCompatActivity() {
         }
     }
 
+    // Cargo todos los eventos que empiezan en el día seleccionado
+    private fun mostrarEventosDelDia(fecha: LocalDate) {
+
+        val eventos = repository.listarEventos().filter {
+            it.fechaInicio == fecha.toString()
+        }
+
+        if (eventos.isNotEmpty()) {
+
+            // Muestro las tarjetas reutilizando el adaptador de Home
+            recyclerEventos.adapter = EventoAdapter(eventos.toMutableList()) { id ->
+
+                // Si se elimina un evento, también actualizo el JSON
+                repository.eliminarEvento(id)
+
+                // Actualizo los días que tienen eventos
+                fechasConEventos = repository.listarEventos().map {
+                    it.fechaInicio
+                }.toSet()
+
+                findViewById<CalendarView>(R.id.calendarView).notifyCalendarChanged()
+            }
+
+            recyclerEventos.visibility = View.VISIBLE
+            tvSinEventos.visibility = View.GONE
+
+        } else {
+
+            recyclerEventos.adapter = null
+            recyclerEventos.visibility = View.GONE
+            tvSinEventos.visibility = View.VISIBLE
+        }
+    }
+
+
     override fun onResume() {
         super.onResume()
 
-        val jsonManager = JsonManager(this)
-
-        fechasConEventos = jsonManager.leerEventos().map {
+        // Actualizo las fechas que tienen eventos
+        fechasConEventos = repository.listarEventos().map {
             it.fechaInicio
         }.toSet()
 
         findViewById<CalendarView>(R.id.calendarView).notifyCalendarChanged()
+
+        // Si ya había un día seleccionado, vuelvo a cargar sus eventos
+        if (fechaSeleccionada != null) {
+            mostrarEventosDelDia(fechaSeleccionada!!)
+        }
     }
 
 }
