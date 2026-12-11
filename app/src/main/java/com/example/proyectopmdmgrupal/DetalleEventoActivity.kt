@@ -1,7 +1,9 @@
 package com.example.proyectopmdmgrupal
 
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
+import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
@@ -13,6 +15,16 @@ class DetalleEventoActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.evento_detalle)
+
+        Cabecera.configurar(this, "Detalle del evento")
+
+        val btnVolver = findViewById<ImageButton>(R.id.btnVolver)
+
+        btnVolver.visibility = View.VISIBLE
+
+        btnVolver.setOnClickListener {
+            finish()
+        }
 
         // Recojo el id que me manda la tarjeta (-1 si no llega ninguno)
         val id = intent.getIntExtra("id", -1)
@@ -38,11 +50,6 @@ class DetalleEventoActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvDescripcion).text = evento.descripcion
         // En el hueco de requisitos pongo la dirección, que el JSON no tiene requisitos
         findViewById<TextView>(R.id.tvRequisitos).text = "${evento.direccion}, ${evento.ciudad}"
-
-        // Flecha para volver
-        findViewById<TextView>(R.id.btnVolver).setOnClickListener {
-            finish()
-        }
 
         // Botón "Me interesa": cambia el corazón al pulsarlo
         val btnInteresa = findViewById<Button>(R.id.btnInteresa)
