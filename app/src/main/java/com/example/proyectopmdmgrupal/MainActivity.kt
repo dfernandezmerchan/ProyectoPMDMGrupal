@@ -8,12 +8,15 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.proyectopmdmgrupal.data.EventoRepository
 import com.google.android.material.tabs.TabLayout
 import java.time.LocalDate
+import android.widget.EditText
+import android.text.TextWatcher
+import android.text.Editable
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var rvEventos: RecyclerView
     private var pestañaSeleccionada = 0
-
+    private var textoBusqueda = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,6 +45,22 @@ class MainActivity : AppCompatActivity() {
             }
 
             override fun onTabReselected(tab: TabLayout.Tab) {
+            }
+        })
+
+        val etBuscar = findViewById<EditText>(R.id.etBuscar)
+
+        etBuscar.addTextChangedListener(object : TextWatcher {
+
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
+            }
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                textoBusqueda = s.toString()
+                cargarEventos()
+            }
+
+            override fun afterTextChanged(s: Editable?) {
             }
         })
 
@@ -76,22 +95,19 @@ class MainActivity : AppCompatActivity() {
         // Filtro los eventos según la pestaña seleccionada
         val eventos = repository.listarEventos().filter { evento ->
 
-            // Uno la fecha y la hora de finalización
             val fechaFin = java.time.LocalDateTime.parse(
                 evento.fechaFin + "T" + evento.horaFin
             )
 
-            if (pestañaSeleccionada == 0) {
-
-                // Próximos: todavía no han terminado
+            val coincidePestana = if (pestañaSeleccionada == 0) {
                 !fechaFin.isBefore(ahora)
-
             } else {
-
-                // Finalizados: ya han terminado
                 fechaFin.isBefore(ahora)
             }
 
+            val coincideBusqueda = evento.titulo.contains(textoBusqueda, ignoreCase = true)
+
+            coincidePestana && coincideBusqueda
         }.toMutableList()
 
         // Muestro los eventos filtrados
