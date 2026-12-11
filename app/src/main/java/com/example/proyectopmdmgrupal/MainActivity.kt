@@ -35,7 +35,15 @@ class MainActivity : AppCompatActivity() {
     // Así, si acabo de crear un evento, la lista ya sale actualizada.
     override fun onResume() {
         super.onResume()
-        val eventos = EventoRepository(this).listarEventos()
-        rvEventos.adapter = EventoAdapter(eventos)
+
+        val repository = EventoRepository(this)
+        val eventos = repository.listarEventos().toMutableList()
+
+        rvEventos.adapter = EventoAdapter(eventos) { id ->
+
+            // Elimino el evento del JSON
+            repository.eliminarEvento(id)
+
+        }
     }
 }

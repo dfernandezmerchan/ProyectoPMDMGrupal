@@ -60,6 +60,17 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="56sp" />
+
+            <TextView
+                android:id="@+id/tvOpciones"
+                android:layout_width="40dp"
+                android:layout_height="48dp"
+                android:gravity="center"
+                android:text="⋮"
+                android:textColor="@color/white"
+                android:textSize="28sp"
+                android:clickable="true"
+                android:focusable="true" />
         </LinearLayout>
 
         <!-- Abajo: contadores + botón -->

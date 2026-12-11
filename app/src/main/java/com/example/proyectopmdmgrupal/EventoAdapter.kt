@@ -8,11 +8,15 @@ import android.widget.Button
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.proyectopmdmgrupal.model.Evento
+import android.widget.PopupMenu
+import androidx.appcompat.app.AlertDialog
 
 // Adaptador de la lista de eventos de la pantalla de inicio.
 // Ahora usa los eventos del JSON (clase Evento), que tienen cada uno su id.
-class EventoAdapter(private val eventos: List<Evento>) :
-    RecyclerView.Adapter<EventoAdapter.EventoViewHolder>() {
+class EventoAdapter(
+    private val eventos: MutableList<Evento>,
+    private val onEliminar: (Int) -> Unit
+) : RecyclerView.Adapter<EventoAdapter.EventoViewHolder>() {
 
     // Guardo las vistas de una tarjeta para no tener que buscarlas cada vez
     class EventoViewHolder(vista: View) : RecyclerView.ViewHolder(vista) {
@@ -23,6 +27,7 @@ class EventoAdapter(private val eventos: List<Evento>) :
         val tvInteresados: TextView = vista.findViewById(R.id.tvInteresados)
         val tvAsistentes: TextView = vista.findViewById(R.id.tvAsistentes)
         val btnVerMas: Button = vista.findViewById(R.id.btnVerMas)
+        val tvOpciones: TextView = vista.findViewById(R.id.tvOpciones)
     }
 
     // Creo una tarjeta vacía a partir del diseño item_evento.xml
@@ -57,6 +62,58 @@ class EventoAdapter(private val eventos: List<Evento>) :
         // El botón "Ver más" hace lo mismo que pulsar la tarjeta
         holder.btnVerMas.setOnClickListener {
             holder.itemView.performClick()
+        }
+
+        // Menú de opciones de la tarjeta
+        holder.tvOpciones.setOnClickListener { vista ->
+
+            val popup = PopupMenu(vista.context, vista)
+
+            popup.menu.add("Editar evento")
+            popup.menu.add("Eliminar evento")
+
+            popup.setOnMenuItemClickListener { opcion ->
+
+                when (opcion.title.toString()) {
+
+                    "Editar evento" -> {
+
+                        val intent = Intent(vista.context, CrearEventoActivity::class.java)
+
+                        // Envío el ID del evento que quiero editar
+                        intent.putExtra("idEvento", evento.id)
+
+                        vista.context.startActivity(intent)
+                    }
+
+                    "Eliminar evento" -> {
+                        AlertDialog.Builder(vista.context)
+                            .setTitle("Eliminar evento")
+                            .setMessage("¿Estás seguro de que quieres eliminar este evento?")
+                            .setNegativeButton("Cancelar", null)
+                            .setPositiveButton("Sí, eliminar") { _, _ ->
+
+                                // Elimino el evento del JSON
+                                onEliminar(evento.id)
+
+                                // Elimino la tarjeta de la lista
+                                val posicion = eventos.indexOfFirst {
+                                    it.id == evento.id
+                                }
+
+                                if (posicion != -1) {
+                                    eventos.removeAt(posicion)
+                                    notifyItemRemoved(posicion)
+                                }
+                            }
+                            .show()
+                    }
+                }
+
+                true
+            }
+
+            popup.show()
         }
     }
 

@@ -42,7 +42,43 @@ class CrearEventoActivity : AppCompatActivity() {
 
         // Relleno el Spinner con las categorías
         val categorias = arrayOf("Académico", "Ciencias", "Deportivo", "Cultural", "Música", "Otros")
-        spCategoria.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, categorias)
+        spCategoria.adapter =
+            ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, categorias)
+
+        // Compruebo si venimos a editar un evento
+        val idEvento = intent.getIntExtra("idEvento", -1)
+
+        val repository = EventoRepository(this)
+
+        val eventoEditar = if (idEvento != -1) {
+            repository.buscarEventoPorId(idEvento)
+        } else {
+            null
+        }
+
+        // Si existe el evento, relleno el formulario
+        if (eventoEditar != null) {
+
+            etTitulo.setText(eventoEditar.titulo)
+            etDescripcion.setText(eventoEditar.descripcion)
+
+            tvFechaInicio.text = eventoEditar.fechaInicio
+            tvFechaFin.text = eventoEditar.fechaFin
+
+            tvHoraInicio.text = eventoEditar.horaInicio
+            tvHoraFin.text = eventoEditar.horaFin
+
+            etLugar.setText(eventoEditar.nombreLugar)
+            etDireccion.setText(eventoEditar.direccion)
+            etCiudad.setText(eventoEditar.ciudad)
+
+            val posicion = categorias.indexOf(eventoEditar.categoria)
+
+            if (posicion != -1) {
+                spCategoria.setSelection(posicion)
+            }
+        }
+
 
         // Al pulsar en las fechas abro un calendario
         tvFechaInicio.setOnClickListener { elegirFecha(tvFechaInicio) }
@@ -81,14 +117,40 @@ class CrearEventoActivity : AppCompatActivity() {
                 spCategoria.selectedItem.toString()
             )
 
-            // Lo guardo en el JSON (el repositorio también lo valida)
-            if (EventoRepository(this).crearEvento(evento)) {
-                Toast.makeText(this, "Evento creado", Toast.LENGTH_SHORT).show()
-                finish()   // vuelvo a la Home
+            // Compruebo si estamos editando o creando
+            val guardado: Boolean
+
+            if (eventoEditar != null) {
+
+                // Mantengo el mismo ID del evento
+                evento.id = eventoEditar.id
+
+                // Actualizo el evento
+                guardado = repository.actualizarEvento(evento)
+
             } else {
-                Toast.makeText(this,
-                    "No se ha podido crear. Revisa las fechas y horas o si el evento ya existe",
-                    Toast.LENGTH_LONG).show()
+
+                // Creo un evento nuevo
+                guardado = repository.crearEvento(evento)
+            }
+
+            // Compruebo si se ha guardado correctamente
+            if (guardado) {
+
+                if (eventoEditar != null) {
+                    Toast.makeText(this, "Evento actualizado", Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(this, "Evento creado", Toast.LENGTH_SHORT).show()
+                }
+
+                finish()
+
+            } else {
+                Toast.makeText(
+                    this,
+                    "No se ha podido guardar. Revisa los datos o si el evento ya existe",
+                    Toast.LENGTH_LONG
+                ).show()
             }
         }
     }
