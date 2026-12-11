@@ -3,9 +3,11 @@ package com.example.proyectopmdmgrupal
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.os.Bundle
+import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
@@ -23,6 +25,16 @@ class CrearEventoActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_crear_evento)
 
+        Cabecera.configurar(this, "Crear evento")
+
+        val btnVolver = findViewById<ImageButton>(R.id.btnVolver)
+
+        btnVolver.visibility = View.VISIBLE
+
+        btnVolver.setOnClickListener {
+            finish()
+        }
+
         // Busco todos los campos del formulario
         val etTitulo = findViewById<EditText>(R.id.etTitulo)
         val etDescripcion = findViewById<EditText>(R.id.etDescripcion)
@@ -34,11 +46,6 @@ class CrearEventoActivity : AppCompatActivity() {
         val etDireccion = findViewById<EditText>(R.id.etDireccion)
         val etCiudad = findViewById<EditText>(R.id.etCiudad)
         val spCategoria = findViewById<Spinner>(R.id.spCategoria)
-
-        // Flecha para volver sin guardar
-        findViewById<TextView>(R.id.btnVolver).setOnClickListener {
-            finish()
-        }
 
         // Relleno el Spinner con las categorías
         val categorias = arrayOf("Académico", "Ciencias", "Deportivo", "Cultural", "Música", "Otros")
