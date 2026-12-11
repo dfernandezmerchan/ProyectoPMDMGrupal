@@ -29,6 +29,11 @@ class Notificaciones : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_notificaciones)
+
+        // Cabecera idéntica a MainActivity
+        Cabecera.configurar(this, "Hola! USER")
+
+        // Menú inferior con la pestaña "Alertas" marcada
         MenuInferior.configurar(this, R.id.alertas)
 
         val btnVolver = findViewById<ImageButton>(R.id.btnVolver)
