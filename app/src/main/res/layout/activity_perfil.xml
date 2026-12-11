@@ -9,25 +9,25 @@
     android:background="#FFFFFF"
     tools:context=".Perfil">
 
-    <!-- 1. Cabecera superior reservada (color morado liso sin elementos) -->
-    <View
-        android:id="@+id/headerReservado"
+    <!--Header-->
+    <include
+        android:id="@+id/includeHeader"
+        layout="@layout/header"
         android:layout_width="0dp"
-        android:layout_height="85dp"
-        android:background="#24F6E1"
+        android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- ScrollView para asegurar que todo quepa en pantallas pequeñas -->
+    <!-- ScrollView -->
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottomNav"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/headerReservado">
+        app:layout_constraintTop_toBottomOf="@id/includeHeader">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -66,7 +66,7 @@
                 android:layout_height="175dp"
                 android:layout_marginTop="16dp"
                 android:layout_marginEnd="20dp"
-                app:cardBackgroundColor="#F4D03F"
+                app:cardBackgroundColor="#3FC4F4"
                 app:cardCornerRadius="88dp"
                 app:cardElevation="2dp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -83,25 +83,6 @@
                     app:tint="#1C1B1F" />
             </androidx.cardview.widget.CardView>
 
-            <!-- Botón SIGN OUT estilo píldora con borde morado -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSignOut"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="wrap_content"
-                android:layout_height="44dp"
-                android:layout_marginStart="16dp"
-                android:text="SIGN OUT"
-                android:textColor="#1C1B1F"
-                android:textSize="12sp"
-                app:backgroundTint="#F3D9FA"
-                app:cornerRadius="22dp"
-                app:icon="@android:drawable/ic_menu_revert"
-                app:iconSize="18dp"
-                app:iconTint="#1C1B1F"
-                app:layout_constraintBottom_toBottomOf="@+id/cardFotoPerfil"
-                app:layout_constraintStart_toStartOf="parent"
-                app:strokeColor="#2799B0"
-                app:strokeWidth="1.5dp" />
 
             <!-- Contenedor lavanda de Información Personal -->
             <androidx.cardview.widget.CardView
@@ -111,7 +92,7 @@
                 android:layout_marginStart="18dp"
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="18dp"
-                app:cardBackgroundColor="#EDE7F6"
+                app:cardBackgroundColor="#83C0C9EF"
                 app:cardCornerRadius="28dp"
                 app:cardElevation="0dp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -131,7 +112,7 @@
                         android:layout_gravity="center_horizontal"
                         android:contentDescription="Icono credencial"
                         android:src="@android:drawable/ic_menu_info_details"
-                        app:tint="#49454F" />
+                        app:tint="#5D566A" />
 
                     <!-- Saludo centrado -->
                     <TextView
@@ -245,5 +226,15 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
+
+    <!--Footer-->
+    <include
+        android:id="@+id/bottomNav"
+        layout="@layout/menu_inferior"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

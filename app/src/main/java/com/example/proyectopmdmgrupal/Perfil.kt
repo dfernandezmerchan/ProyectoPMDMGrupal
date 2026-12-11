@@ -18,12 +18,11 @@ class Perfil : AppCompatActivity() {
         //PERMISOS llamada metodo
         gestorPermisos.verificarYSolicitar()
 
-        val btnSignOut = findViewById<MaterialButton>(R.id.btnSignOut)
 
-        // Acción del botón SIGN OUT
-        btnSignOut.setOnClickListener {
-            Toast.makeText(this, "Sesión cerrada", Toast.LENGTH_SHORT).show()
-            finish()
-        }
+        //Botones cabecera
+        Cabecera.configurar(this, "Hola! USER")
+        MenuInferior.configurar(this, R.id.inicio)
+
+
     }
 }

@@ -36,12 +36,8 @@ class Notificaciones : AppCompatActivity() {
         // Menú inferior con la pestaña "Alertas" marcada
         MenuInferior.configurar(this, R.id.alertas)
 
-        val btnVolver = findViewById<ImageButton>(R.id.btnVolver)
         contenedor = findViewById(R.id.contenedorNotificaciones)
 
-        btnVolver.setOnClickListener {
-            finish()
-        }
     }
 
     override fun onResume() {
