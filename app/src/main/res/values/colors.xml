@@ -1,10 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="azul_principal">#0789F9</color>
+    <color name="azul">#56A4E7</color>
     <color name="azul_claro">#EAF5FF</color>
     <color name="blanco">#FFFFFF</color>
+    <color name="white">#FFFFFF</color>
     <color name="negro">#252525</color>
     <color name="gris">#777777</color>
     <color name="naranja">#FF922E</color>
     <color name="rojo">#FF3333</color>
+
+
+    <color name="black">#FF000000</color>
+
+    <color name="Fondo">#FFFFFFFF</color>
+    <color name="fondo_tarjeta">#EEF4FC</color>
+    <color name="fondo_buscador">#EEF2F7</color>
+    <color name="texto_principal">#1C1C1E</color>
+    <color name="texto_secundario">#5F6368</color>
 </resources>
