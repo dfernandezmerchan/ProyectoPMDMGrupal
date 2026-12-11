@@ -24,6 +24,7 @@ object MenuInferior {
             val destino = when (item.itemId) {
                 R.id.inicio -> MainActivity::class.java
                 R.id.calendario -> calendario::class.java
+                R.id.alertas -> Notificaciones::class.java
                 else -> null
             }
 

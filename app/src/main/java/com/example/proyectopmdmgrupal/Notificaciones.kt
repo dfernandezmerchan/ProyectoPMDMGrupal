@@ -13,22 +13,23 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
-import com.example.proyectopmdmgrupal.data.JsonManager
+import com.example.proyectopmdmgrupal.data.EventoRepository
 import com.example.proyectopmdmgrupal.model.Evento
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Locale
+import java.time.LocalDateTime
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 
 class Notificaciones : AppCompatActivity() {
 
     private lateinit var contenedor: LinearLayout
-    private val prefsName = "notificaciones_json_prefs"
+    private val prefsName = "notificaciones_repo_prefs"
     private val keyEliminadas = "ids_notificaciones_eliminadas"
-    private val keyProgramadas = "ids_notificaciones_programadas"
+    private val keyProgramadas = "firmas_alarmas_programadas"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_notificaciones)
+        MenuInferior.configurar(this, R.id.alertas)
 
         val btnVolver = findViewById<ImageButton>(R.id.btnVolver)
         contenedor = findViewById(R.id.contenedorNotificaciones)
@@ -40,45 +41,45 @@ class Notificaciones : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        cargarNotificacionesDesdeJson()
+        sincronizarNotificacionesConRepositorio()
     }
 
-
-    //LECTURA JSON y sincronizacion con archivo
-    private fun cargarNotificacionesDesdeJson() {
+    private fun sincronizarNotificacionesConRepositorio() {
         contenedor.removeAllViews()
 
         val prefs = getSharedPreferences(prefsName, Context.MODE_PRIVATE)
         val eliminadas = prefs.getStringSet(keyEliminadas, emptySet())?.toMutableSet() ?: mutableSetOf()
         val programadas = prefs.getStringSet(keyProgramadas, emptySet())?.toMutableSet() ?: mutableSetOf()
 
-        // Leemos directamente los eventos reales guardados en eventos.json
-        val listaEventos = try {
-            JsonManager(this).leerEventos()
-        } catch (e: Exception) {
-            emptyList()
+        // Conectamos directamente con EventoRepository (la fuente oficial de la app)
+        val repository = EventoRepository(this)
+        val listaEventos = repository.listarEventos()
+
+        // Limpiamos de "eliminadas" los IDs de eventos que ya fueron borrados en MainActivity
+        val idsExistentes = listaEventos.map { it.id.toString() }.toSet()
+        if (eliminadas.retainAll(idsExistentes)) {
+            prefs.edit().putStringSet(keyEliminadas, eliminadas).apply()
         }
 
-        // Recorremos en orden inverso para que los eventos recién creados salgan arriba
+        // Recorremos en orden inverso para mostrar arriba los eventos recién creados en CrearEventoActivity
         for (evento in listaEventos.asReversed()) {
             val idStr = evento.id.toString()
 
-            // Si el usuario pulsó la X en este evento, lo saltamos
-            if (eliminadas.contains(idStr)) continue
-
-            // Si es un evento nuevo en el JSON cuya alarma a 2 días no estaba programada, la programamos
-            if (!programadas.contains(idStr)) {
+            // Firma única: si el usuario edita la fecha/hora del evento, cambia la firma y reprograma la alarma
+            val firmaAlarma = "${evento.id}_${evento.fechaInicio}_${evento.horaInicio}"
+            if (!programadas.contains(firmaAlarma)) {
                 programarAlarmaDosDiasAntes(evento)
-                programadas.add(idStr)
+                programadas.add(firmaAlarma)
                 prefs.edit().putStringSet(keyProgramadas, programadas).apply()
             }
+
+            // Si el usuario pulsó la X en esta tarjeta, no la dibujamos
+            if (eliminadas.contains(idStr)) continue
 
             contenedor.addView(crearCardNotificacion(evento, eliminadas))
         }
     }
 
-
-    //CREACION TARJETA, como se creara cada una y con que vista
     private fun crearCardNotificacion(
         evento: Evento,
         eliminadas: MutableSet<String>
@@ -111,23 +112,26 @@ class Notificaciones : AppCompatActivity() {
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         }
 
+        val iconoCategoria = obtenerEmojiCategoria(evento.categoria)
+
         val tvAviso = TextView(this).apply {
-            text = "⏰ Recordatorio (2 días antes) • ${evento.categoria}"
+            text = "⏰ Aviso automático (2 días antes) • ${evento.categoria}"
             textSize = 12f
             setTextColor(Color.parseColor("#E65100"))
             setTypeface(null, Typeface.BOLD)
         }
 
         val tvTitulo = TextView(this).apply {
-            text = evento.titulo
+            text = "$iconoCategoria ${evento.titulo}"
             textSize = 16f
             setTextColor(Color.BLACK)
             setTypeface(null, Typeface.BOLD)
             setPadding(0, dp4, 0, dp4)
         }
 
+        val fechaBonita = formatearFechaLegible(evento.fechaInicio)
         val tvCuando = TextView(this).apply {
-            text = "Ocurrirá el ${evento.fechaInicio} (${evento.horaInicio} - ${evento.horaFin})\n📍 ${evento.nombreLugar}, ${evento.ciudad}"
+            text = "Ocurrirá el $fechaBonita (${evento.horaInicio} - ${evento.horaFin})\n📍 ${evento.nombreLugar}, ${evento.ciudad}"
             textSize = 13f
             setTextColor(Color.DKGRAY)
         }
@@ -136,7 +140,7 @@ class Notificaciones : AppCompatActivity() {
         columnaTextos.addView(tvTitulo)
         columnaTextos.addView(tvCuando)
 
-        // Botón X para descartar la notificación y que no vuelva a salir
+        // Botón X para eliminar la notificación de la vista de forma persistente
         val btnEliminar = ImageButton(this).apply {
             setImageResource(android.R.drawable.ic_menu_close_clear_cancel)
             setBackgroundColor(Color.TRANSPARENT)
@@ -159,18 +163,25 @@ class Notificaciones : AppCompatActivity() {
         return cardView
     }
 
-
-
-    //ALARMA calculada para enviar notificacion a los 2 dias
     private fun programarAlarmaDosDiasAntes(evento: Evento) {
         val timestampAviso = calcularTimestampDosDiasAntes(evento.fechaInicio, evento.horaInicio) ?: return
-        if (timestampAviso <= System.currentTimeMillis()) return
+
+        // Si el momento de "2 días antes" aún no ha llegado, programamos para esa fecha exacta.
+        // Si ya estamos dentro de los 2 días previos (y el evento aún no ha empezado), avisamos en 5 segundos.
+        val timestampEvento = calcularTimestampEvento(evento.fechaInicio, evento.horaInicio) ?: return
+        val ahora = System.currentTimeMillis()
+
+        val tiempoDisparo = when {
+            timestampAviso > ahora -> timestampAviso
+            timestampEvento > ahora -> ahora + 5_000L
+            else -> return // El evento ya ocurrió en el pasado
+        }
 
         val alarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val intent = Intent(this, NotificacionReceiver::class.java).apply {
             putExtra("ID_EVENTO", evento.id)
             putExtra("TITULO", evento.titulo)
-            putExtra("FECHA", evento.fechaInicio)
+            putExtra("FECHA", formatearFechaLegible(evento.fechaInicio))
             putExtra("HORARIO", "${evento.horaInicio} - ${evento.horaFin}")
             putExtra("LUGAR", evento.nombreLugar)
         }
@@ -182,26 +193,49 @@ class Notificaciones : AppCompatActivity() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        alarmManager.set(AlarmManager.RTC_WAKEUP, timestampAviso, pendingIntent)
+        alarmManager.set(AlarmManager.RTC_WAKEUP, tiempoDisparo, pendingIntent)
     }
-    //METODO comprobar notificacion 2 dias antes
-    private fun calcularTimestampDosDiasAntes(fechaStr: String, horaStr: String): Long? {
-        val formatosPosibles = listOf("dd/MM/yyyy HH:mm", "yyyy-MM-dd HH:mm", "dd-MM-yyyy HH:mm")
-        val textoCompleto = "${fechaStr.trim()} ${horaStr.trim()}"
 
-        for (formato in formatosPosibles) {
-            try {
-                val sdf = SimpleDateFormat(formato, Locale.getDefault()).apply {
-                    isLenient = false
-                }
-                val date = sdf.parse(textoCompleto) ?: continue
-                return Calendar.getInstance().apply {
-                    time = date
-                    add(Calendar.DAY_OF_YEAR, -2) //ammount de dias menos desde evento para mandar notificacion
-                }.timeInMillis
-            } catch (_: Exception) {
-            }
+    /**
+     * Usa el mismo formato ISO ("yyyy-MM-dd" + "T" + "HH:mm") que MainActivity y CrearEventoActivity
+     * y resta exactamente 2 días.
+     */
+    private fun calcularTimestampDosDiasAntes(fechaStr: String, horaStr: String): Long? {
+        return try {
+            val fechaHoraEvento = LocalDateTime.parse("${fechaStr.trim()}T${horaStr.trim()}")
+            val fechaHoraAviso = fechaHoraEvento.minusDays(2)
+            fechaHoraAviso.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        } catch (_: Exception) {
+            null
         }
-        return null
+    }
+
+    private fun calcularTimestampEvento(fechaStr: String, horaStr: String): Long? {
+        return try {
+            val fechaHoraEvento = LocalDateTime.parse("${fechaStr.trim()}T${horaStr.trim()}")
+            fechaHoraEvento.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun formatearFechaLegible(fechaIso: String): String {
+        return try {
+            val date = java.time.LocalDate.parse(fechaIso.trim())
+            date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+        } catch (_: Exception) {
+            fechaIso
+        }
+    }
+
+    private fun obtenerEmojiCategoria(categoria: String): String {
+        return when (categoria) {
+            "Académico" -> "🎓"
+            "Ciencias" -> "🔬"
+            "Deportivo" -> "⚽"
+            "Cultural" -> "🎭"
+            "Música" -> "🎵"
+            else -> "📅"
+        }
     }
 }

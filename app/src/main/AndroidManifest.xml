@@ -39,6 +39,14 @@
             android:name=".DetalleEventoActivity"
             android:exported="false" />
 
+        <!--Botones navegacion para notificacionse y perfil-->
+        <activity
+            android:name=".Notificaciones"
+            android:exported="false" />
+        <activity
+            android:name=".Perfil"
+            android:exported="false" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
