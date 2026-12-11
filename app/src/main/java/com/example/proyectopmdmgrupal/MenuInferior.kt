@@ -1,11 +1,8 @@
-package com.example.proyectopmdmgrupal.model
+package com.example.proyectopmdmgrupal
 
 import android.app.Activity
 import android.content.Intent
 import android.widget.Toast
-import com.example.proyectopmdmgrupal.MainActivity
-import com.example.proyectopmdmgrupal.R
-import com.example.proyectopmdmgrupal.calendario
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 // Objeto para configurar el menú de abajo en cualquier pantalla.

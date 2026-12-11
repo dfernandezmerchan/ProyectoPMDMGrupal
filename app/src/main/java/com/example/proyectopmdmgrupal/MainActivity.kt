@@ -6,7 +6,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.proyectopmdmgrupal.data.EventoRepository
-import com.example.proyectopmdmgrupal.model.MenuInferior
 
 class MainActivity : AppCompatActivity() {
 
