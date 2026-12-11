@@ -7,7 +7,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F6F5FA"
-    tools:context=".Perfil">
+    tools:context=".PerfilActivity">
 
     <!-- Cabecera -->
     <include
@@ -80,10 +80,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:contentDescription="Foto de perfil"
-                    android:padding="25dp"
-                    android:scaleType="centerInside"
-                    android:src="@android:drawable/ic_menu_myplaces"
-                    app:tint="#7254E8" />
+                    android:scaleType="centerCrop"
+                    android:src="@android:drawable/ic_menu_myplaces" />
 
             </androidx.cardview.widget.CardView>
 

@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.proyectopmdmgrupal.model.Evento
 import android.widget.PopupMenu
 import androidx.appcompat.app.AlertDialog
+import com.example.proyectopmdmgrupal.model.Categoria
 
 // Adaptador de la lista de eventos de la pantalla de inicio.
 // Ahora usa los eventos del JSON (clase Evento), que tienen cada uno su id.
@@ -123,13 +124,16 @@ class EventoAdapter(
 
 // Devuelve un emoji según la categoría del evento.
 // La pongo fuera de la clase para poder usarla también en el detalle.
+// Lista de categorías disponibles.
+val categorias = listOf(
+    Categoria("Académico", "📚"),
+    Categoria("Ciencias", "🔬"),
+    Categoria("Deportivo", "⚽"),
+    Categoria("Cultural", "🎭"),
+    Categoria("Música", "🎵")
+)
+
+// Devuelve el emoji de la categoría correspondiente.
 fun emojiDeCategoria(categoria: String): String {
-    return when (categoria) {
-        "Académico" -> "📚"
-        "Ciencias" -> "🔬"
-        "Deportivo" -> "⚽"
-        "Cultural" -> "🎭"
-        "Música" -> "🎵"
-        else -> "📌"
-    }
+    return categorias.find { it.nombre == categoria }?.emoji ?: "📌"
 }

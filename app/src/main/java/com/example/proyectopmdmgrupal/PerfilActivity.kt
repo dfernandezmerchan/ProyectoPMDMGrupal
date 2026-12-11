@@ -10,8 +10,9 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
+import com.example.proyectopmdmgrupal.model.Perfil
 
-class Perfil : AppCompatActivity() {
+class PerfilActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,45 +42,47 @@ class Perfil : AppCompatActivity() {
 
         val preferencias = getSharedPreferences("perfil", MODE_PRIVATE)
 
-        val nombre = preferencias.getString("nombre", "") ?: ""
-        val edad = preferencias.getString("edad", "") ?: ""
-        val correo = preferencias.getString("correo", "") ?: ""
-        val telefono = preferencias.getString("telefono", "") ?: ""
-        val edificio = preferencias.getString("edificio", "") ?: ""
-        val aula = preferencias.getString("aula", "") ?: ""
-        val estudios = preferencias.getString("estudios", "") ?: ""
-        val foto = preferencias.getString("foto", null)
+        val perfil = Perfil(
+            nombre = preferencias.getString("nombre", "") ?: "",
+            edad = preferencias.getString("edad", "") ?: "",
+            correo = preferencias.getString("correo", "") ?: "",
+            telefono = preferencias.getString("telefono", "") ?: "",
+            edificio = preferencias.getString("edificio", "") ?: "",
+            aula = preferencias.getString("aula", "") ?: "",
+            estudios = preferencias.getString("estudios", "") ?: "",
+            foto = preferencias.getString("foto", null)
+        )
 
-        // Mostrar los datos
-        findViewById<TextView>(R.id.tvNombre).text = nombre
+        // Mostrar los datos del perfil
+        findViewById<TextView>(R.id.tvNombre).text = perfil.nombre
+
         findViewById<TextView>(R.id.tvEdad).text =
-            if (edad.isNotEmpty()) "$edad años" else ""
+            if (perfil.edad.isNotEmpty()) "${perfil.edad} años" else ""
 
-        findViewById<TextView>(R.id.tvCorreo).text = correo
-        findViewById<TextView>(R.id.tvTelefono).text = telefono
-        findViewById<TextView>(R.id.tvEdificio).text = edificio
-        findViewById<TextView>(R.id.tvAula).text = aula
-        findViewById<TextView>(R.id.tvEstudiando).text = estudios
+        findViewById<TextView>(R.id.tvCorreo).text = perfil.correo
+        findViewById<TextView>(R.id.tvTelefono).text = perfil.telefono
+        findViewById<TextView>(R.id.tvEdificio).text = perfil.edificio
+        findViewById<TextView>(R.id.tvAula).text = perfil.aula
+        findViewById<TextView>(R.id.tvEstudiando).text = perfil.estudios
 
         // Actualizar el saludo
         findViewById<TextView>(R.id.tvSaludoUsuario).text =
-            if (nombre.isNotEmpty()) "¡Hola, $nombre!" else "¡Hola, usuario!"
+            if (perfil.nombre.isNotEmpty()) "¡Hola, ${perfil.nombre}!" else "¡Hola, usuario!"
 
         // Actualizar la cabecera
         Cabecera.configurar(
             this,
-            if (nombre.isNotEmpty()) "Hola, $nombre" else "Mi perfil"
+            if (perfil.nombre.isNotEmpty()) "Hola, ${perfil.nombre}" else "Mi perfil"
         )
 
         // Mostrar la foto guardada
+        // Mostrar la foto guardada
         val imagen = findViewById<ImageView>(R.id.ivFotoPerfil)
 
-        if (foto != null) {
-            try {
-                imagen.setImageURI(Uri.parse(foto))
-            } catch (e: Exception) {
-                imagen.setImageResource(android.R.drawable.ic_menu_myplaces)
-            }
+        if (perfil.foto != null) {
+            imagen.setImageURI(Uri.parse(perfil.foto))
+        } else {
+            imagen.setImageResource(android.R.drawable.ic_menu_myplaces)
         }
     }
 }

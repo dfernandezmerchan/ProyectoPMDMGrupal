@@ -5,7 +5,6 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.ImageView
 import android.widget.TextView
-import android.widget.Toast
 
 // Objeto para configurar la cabecera en cualquier pantalla.
 // Solo hay que llamar a Cabecera.configurar(this, "texto") después del setContentView.
@@ -27,7 +26,7 @@ object Cabecera {
         cargarFoto(activity, imagenPerfil)
 
         imagenPerfil.setOnClickListener {
-            val intent = Intent(activity, Perfil::class.java)
+            val intent = Intent(activity, PerfilActivity::class.java)
             activity.startActivity(intent)
         }
     }
