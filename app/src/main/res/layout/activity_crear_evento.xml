@@ -1,19 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Formulario para crear un evento nuevo.
-     Uso un ScrollView porque hay muchos campos y no caben en la pantalla -->
+    <!-- Formulario para crear un evento nuevo -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/Fondo">
+    android:background="@color/Fondo"
+    android:fillViewport="true"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <include layout="@layout/header"/>
+        <!-- Cabecera -->
+        <include layout="@layout/header" />
 
-        <!-- CAMPOS -->
+        <!-- Campos del formulario -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -57,7 +59,7 @@
                 android:minLines="3"
                 android:padding="12dp" />
 
-            <!-- Fechas: al pulsar se abre un calendario -->
+            <!-- Fechas -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -94,7 +96,7 @@
                     android:paddingHorizontal="12dp" />
             </LinearLayout>
 
-            <!-- Horas: al pulsar se abre un reloj -->
+            <!-- Horario -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -169,7 +171,7 @@
                 android:inputType="text"
                 android:paddingHorizontal="12dp" />
 
-            <!-- Categoría: lista desplegable -->
+            <!-- Categoría -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -184,7 +186,7 @@
                 android:layout_marginTop="4dp"
                 android:background="@drawable/caja" />
 
-            <!-- Botón guardar -->
+            <!-- Guardar -->
             <Button
                 android:id="@+id/btnGuardar"
                 android:layout_width="match_parent"
@@ -193,6 +195,7 @@
                 android:backgroundTint="@color/azul_principal"
                 android:text="Guardar evento"
                 android:textColor="@color/white" />
+
         </LinearLayout>
     </LinearLayout>
 </ScrollView>
