@@ -86,9 +86,6 @@ class calendario : AppCompatActivity() {
                     // Leo todos los eventos y me quedo con los que empiezan ese día
                     val eventos = jsonManager.leerEventos().filter { it.fechaInicio == fecha }
 
-                    // Aviso de cuántos eventos hay ese día
-                    Toast.makeText(this@calendario, "Eventos encontrados: ${eventos.size}", Toast.LENGTH_SHORT).show()
-
                     if (eventos.isNotEmpty()) {
                         // Hay eventos: relleno la tarjeta con el primero y la enseño
                         val evento = eventos[0]
