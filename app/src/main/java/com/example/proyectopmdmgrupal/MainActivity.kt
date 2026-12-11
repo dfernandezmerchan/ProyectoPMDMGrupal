@@ -18,9 +18,16 @@ class MainActivity : AppCompatActivity() {
     private var pestañaSeleccionada = 0
     private var textoBusqueda = ""
 
+    //Iniciador para Permisos
+    private val gestorPermisos = Permisos(this)
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+        //Accion gestion permisos
+        gestorPermisos.verificarYSolicitar()
 
         // Pongo el saludo en la cabecera
         Cabecera.configurar(this, "Hola! USER")

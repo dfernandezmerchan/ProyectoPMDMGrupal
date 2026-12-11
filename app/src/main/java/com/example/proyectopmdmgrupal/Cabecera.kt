@@ -1,6 +1,7 @@
 package com.example.proyectopmdmgrupal
 
 import android.app.Activity
+import android.content.Intent
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
@@ -16,7 +17,11 @@ object Cabecera {
         // Al pulsar el avatar de momento solo enseño un aviso.
         // Más adelante abrirá la pantalla de perfil.
         activity.findViewById<ImageView>(R.id.ivAvatar).setOnClickListener {
-            Toast.makeText(activity, "Perfil", Toast.LENGTH_SHORT).show()
+            if (activity !is Perfil) {
+                val intent = Intent(activity, Perfil::class.java)
+                intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+                activity.startActivity(intent)
+            }
         }
     }
 }
